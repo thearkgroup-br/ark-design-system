@@ -4,7 +4,7 @@ import type { ReactElement, SVGProps } from 'react';
 export const ICON_NAMES = [
   'home', 'store', 'menu', 'users', 'user', 'plus', 'search', 'close', 'chevronRight', 'chevronLeft', 'chevronDown',
   'check', 'info', 'alert', 'calendar', 'clock', 'lock', 'sun', 'moon', 'settings', 'logout', 'chart', 'code', 'pulse',
-  'chat', 'whatsapp', 'mail', 'phone', 'pin', 'edit', 'trash', 'filter', 'external', 'arrowRight', 'heart', 'star',
+  'chat', 'whatsapp', 'mail', 'phone', 'pin', 'edit', 'trash', 'filter', 'external', 'arrowRight', 'heart', 'star', 'bow',
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];
@@ -46,6 +46,7 @@ const FORMAS: Record<Exclude<IconName, 'heart' | 'star'>, Forma[]> = {
   filter: [['polygon', { points: '22 3 2 3 10 12.5 10 19 14 21 14 12.5 22 3' }]],
   external: [['path', { d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' }], ['polyline', { points: '15 3 21 3 21 9' }], ['line', { x1: 10, y1: 14, x2: 21, y2: 3 }]],
   arrowRight: [['line', { x1: 5, y1: 12, x2: 19, y2: 12 }], ['polyline', { points: '12 5 19 12 12 19' }]],
+  bow: [['path', { d: 'M12 12 4.5 7.5v9L12 12Z' }], ['path', { d: 'M12 12l7.5-4.5v9L12 12Z' }], ['circle', { cx: 12, cy: 12, r: 1.5 }], ['path', { d: 'M10.5 13.5 8 20' }], ['path', { d: 'M13.5 13.5 16 20' }]],
 };
 
 const HEART = 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z';

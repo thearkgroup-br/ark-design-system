@@ -3,7 +3,7 @@ import type * as React from 'react';
 type Marca = 'ark' | 'iris' | 'pulse';
 type IconName = 'home' | 'store' | 'menu' | 'users' | 'user' | 'plus' | 'search' | 'close' | 'chevronRight' | 'chevronLeft' | 'chevronDown' | 'check' | 'info' | 'alert'
   | 'calendar' | 'clock' | 'lock' | 'sun' | 'moon' | 'settings' | 'logout' | 'chart' | 'code' | 'pulse' | 'chat' | 'mail' | 'phone' | 'pin' | 'edit' | 'trash'
-  | 'filter' | 'external' | 'arrowRight' | 'heart' | 'star';
+  | 'filter' | 'external' | 'arrowRight' | 'heart' | 'star' | 'bow';
 type Tom = 'neutral' | 'brand' | 'info' | 'success' | 'warning' | 'danger';
 
 /** Logo de cada marca. Ark: casco + THE ARK GROUP. Íris: íris + íris. Pulse: só o nome (sem símbolo ainda). */
