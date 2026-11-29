@@ -4,6 +4,8 @@ export { Button } from './components/Button';
 export type { ButtonProps } from './components/Button';
 export { TextField } from './components/TextField';
 export type { TextFieldProps } from './components/TextField';
+export { PasswordField } from './components/PasswordField';
+export type { PasswordFieldProps } from './components/PasswordField';
 export { ThemeToggle } from './components/ThemeToggle';
 export type { ThemeToggleProps } from './components/ThemeToggle';
 export { SearchField } from './components/SearchField';
