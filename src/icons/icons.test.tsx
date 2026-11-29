@@ -35,3 +35,13 @@ describe('renderIcon', () => {
     expect(desenhar('home')).toHaveAttribute('stroke-width', '2');
   });
 });
+
+describe('IRIS-396 ícone de laço', () => {
+  it('existe como "bow", no mesmo traço dos outros', () => {
+    expect(ICON_NAMES).toContain('bow');
+    const svg = desenhar('bow');
+    expect(svg).toHaveAttribute('stroke-width', '2');
+    expect(svg.querySelectorAll('path')).toHaveLength(4);
+    expect(svg.querySelectorAll('circle')).toHaveLength(1);
+  });
+});
