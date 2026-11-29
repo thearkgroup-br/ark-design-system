@@ -2,6 +2,11 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.10.0
+
+### Adicionado
+- Ícone `bow` (laço), o do selo "Promo" (IRIS-396). É o mesmo desenho que o iris-pwa tinha num SVG local.
+
 ## 0.9.0
 
 Base do zenno-app (GES-57).
