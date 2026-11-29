@@ -109,7 +109,7 @@ export { CAMPO_ARMADILHA, hostnameValido } from './contato/protecao';
 export type { BancoD1, ProtecaoContato } from './contato/protecao';
 export type { ConfigContato, DadosDoContato, Escolha, OpcaoDeEscolha } from './contato/validacao';
 
-export { ICON_NAMES } from './icons/icons';
+export { ICON_NAMES, renderDestaque } from './icons/icons';
 export type { IconName } from './icons/icons';
 export {
   BUSCA_ATRASO_MS,

@@ -12,6 +12,7 @@ export default defineConfig({
       entry: {
         index: resolve(import.meta.dirname, 'src/index.ts'),
         contato: resolve(import.meta.dirname, 'src/contato.ts'),
+        icones: resolve(import.meta.dirname, 'src/icones.ts'),
       },
       formats: ['es'],
       fileName: (_formato, nome) => `${nome}.js`,

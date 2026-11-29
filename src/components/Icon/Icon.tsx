@@ -13,7 +13,7 @@ export interface IconProps extends TestIdProps {
   label?: string;
 }
 
-/** Ícone de traço 2 px em currentColor. Sempre acompanhado de texto ou com `label`. */
+/** Ícone de traço 1,75 px em currentColor. Sempre acompanhado de texto ou com `label`. */
 export function Icon({ name, size = 20, filled, color, label, 'data-testid': testId }: IconProps) {
   return (
     <span

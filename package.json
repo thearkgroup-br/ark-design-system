@@ -1,6 +1,6 @@
 {
   "name": "ark-design-system",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Tokens e componentes React da The Ark Group.",
   "private": true,
   "type": "module",
@@ -18,6 +18,10 @@
     "./contato": {
       "types": "./dist/contato.d.ts",
       "import": "./dist/contato.js"
+    },
+    "./icones": {
+      "types": "./dist/icones.d.ts",
+      "import": "./dist/icones.js"
     },
     "./estilos.css": "./dist/estilos.css",
     "./fonte.css": "./dist/fonte.css",
