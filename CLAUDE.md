@@ -17,7 +17,7 @@ Design system da The Ark Group: tokens e componentes React usados no `iris-pwa`,
 - Nunca cor solta: só tokens.
 - Todo componente aceita `data-testid` e repassa para o elemento certo (skill `ark:padrao-data-testid`).
 - Acessibilidade conforme o README do design system: foco visível, label ligado ao campo, status nunca só por cor.
-- Quebra de API (renomear prop, mudar comportamento) sobe a versão maior e vai avisada no PR.
+- Quebra de API (renomear prop, mudar comportamento) sobe a versão maior e vai avisada no CHANGELOG e no resumo do merge.
 
 ## Comandos
 - Instalar: `npm install` (o `prepare` já gera o `dist/`).
@@ -38,8 +38,8 @@ Design system da The Ark Group: tokens e componentes React usados no `iris-pwa`,
 
 ## Como o time trabalha
 - Jira: thearkgroup.atlassian.net, projeto IRIS. Nunca usar outro site Atlassian.
-- Fluxo: card → branch `feature/IRIS-123-descricao` a partir da `develop` → PR para a `develop` → a `develop` vai para a `main`. Skill: `ark:card-ao-pr`.
-- Nunca fazer commit nem push direto na `develop` ou na `main`.
+- Fluxo: card → branch `feature/IRIS-123-descricao` a partir da `develop` → pronto e verde, `merge --no-ff` na `develop` e push direto, sem PR → a `develop` vai para a `main`.
+- Nunca commit direto na `main`. A `develop` recebe a entrega por branch, `merge --no-ff` e push, sem PR.
 - Commit: `IRIS-123 o que mudou`. Sem `Co-Authored-By`, sem emoji e sem nenhuma menção a IA.
 - Segredos só no `.env`, fora do git.
 - Clean code e DRY: antes de criar, procurar se já existe algo para reaproveitar.
