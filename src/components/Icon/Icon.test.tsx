@@ -17,8 +17,8 @@ describe('Icon', () => {
     expect(svg?.childElementCount).toBeGreaterThan(0);
   });
 
-  it('tem 39 ícones: os 35 da referência, o whatsapp (ARK-24), o laço (IRIS-396) e os olhos (IRIS-426)', () => {
-    expect(ICON_NAMES).toHaveLength(39);
+  it('tem 47 ícones: os 39 de antes, 4 que o app usava do Ionicons e as 4 abas preenchidas (IRIS-446)', () => {
+    expect(ICON_NAMES).toHaveLength(47);
   });
 
   it('usa 20 px por padrão e aceita outro tamanho', () => {

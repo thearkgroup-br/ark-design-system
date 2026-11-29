@@ -2,6 +2,16 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.12.0
+
+### Alterado
+- Ícones no estilo novo (IRIS-446): traço de 1,75 (check 3, estrela 1,6), mesma grade de 24, `home`, `calendar`, `lock`, `mail`, `chart` e `filter` com cantos mais arredondados.
+
+### Adicionado
+- Entrada `ark-design-system/icones`, sem React nem DOM: os desenhos como dados (`formasDe`, `tracoDe`, `ICON_NAMES`, `DESTAQUE`) para o app.
+- Ícones `checkCircle`, `image`, `globe`, `tag` e as abas preenchidas `homeFill`, `calendarFill`, `userFill`, `storeFill`.
+- `renderDestaque()`: ícone de destaque colorido, só com tokens.
+
 ## 0.11.0
 
 ### Adicionado
