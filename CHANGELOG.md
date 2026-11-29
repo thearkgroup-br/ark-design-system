@@ -2,6 +2,11 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.12.1
+
+### Corrigido
+- O ícone de destaque usava `var(--warning)`, token que não existe (o brilho sumia). Agora usa `var(--star)`, e um teste confere cada cor contra o `tokens.json`.
+
 ## 0.12.0
 
 ### Alterado

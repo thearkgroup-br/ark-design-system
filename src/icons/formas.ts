@@ -82,5 +82,5 @@ export const TRACO_DO_DESTAQUE = 2;
 export const DESTAQUE: Forma[] = [
   ['rect', { x: 2.5, y: 4.5, width: 16, height: 16, rx: 5, fill: 'var(--brand)', stroke: 'none' }],
   ['path', { d: 'M7 12.5l2.7 2.7 4.8-5', fill: 'none', stroke: 'var(--on-brand)' }],
-  ['path', { d: 'M18.5 1.5l1.2 3.1 3.1 1.2-3.1 1.2-1.2 3.1-1.2-3.1-3.1-1.2 3.1-1.2z', fill: 'var(--warning)', stroke: 'none' }],
+  ['path', { d: 'M18.5 1.5l1.2 3.1 3.1 1.2-3.1 1.2-1.2 3.1-1.2-3.1-3.1-1.2 3.1-1.2z', fill: 'var(--star)', stroke: 'none' }],
 ];
