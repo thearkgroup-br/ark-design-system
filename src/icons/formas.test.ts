@@ -1,4 +1,5 @@
-import { DESTAQUE, ICON_NAMES, TRACO, formasDe, tracoDe } from './formas';
+import pacote from '../../package.json';
+import { DESTAQUE, ICON_NAMES, TRACO, TRACO_DO_DESTAQUE, formasDe, tracoDe } from './formas';
 
 describe('IRIS-446 desenhos dos ícones como dados (web e app)', () => {
   it('todo ícone tem desenho, sem depender do React nem do DOM', () => {
@@ -21,5 +22,15 @@ describe('IRIS-446 desenhos dos ícones como dados (web e app)', () => {
     const cores = DESTAQUE.flatMap(([, a]) => [a.fill, a.stroke]).filter((c) => c !== undefined && c !== 'none');
     expect(new Set(cores).size).toBeGreaterThan(1);
     for (const cor of cores) expect(String(cor)).toMatch(/^var\(--[a-z-]+\)$/);
+  });
+});
+
+describe('IRIS-446 o pacote para o app', () => {
+  it('a entrada de ícones resolve também sem a condição "import" (testes do React Native)', () => {
+    expect(pacote.exports['./icones'].default).toBe('./dist/icones.js');
+  });
+
+  it('a espessura do destaque vai junto com os desenhos', () => {
+    expect(TRACO_DO_DESTAQUE).toBe(2);
   });
 });

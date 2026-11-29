@@ -21,7 +21,8 @@
     },
     "./icones": {
       "types": "./dist/icones.d.ts",
-      "import": "./dist/icones.js"
+      "import": "./dist/icones.js",
+      "default": "./dist/icones.js"
     },
     "./estilos.css": "./dist/estilos.css",
     "./fonte.css": "./dist/fonte.css",

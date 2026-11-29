@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 
-import { DESTAQUE, formasDe, tracoDe, type Forma, type IconName } from './formas';
+import { DESTAQUE, TRACO_DO_DESTAQUE, formasDe, tracoDe, type Forma, type IconName } from './formas';
 
 /** Ícones de traço 1,75, viewBox 24, em currentColor. Sempre aria-hidden: quem usa dá o nome acessível. */
 export { ICON_NAMES } from './formas';
@@ -34,7 +34,7 @@ export function renderIcon(name: IconName, size = 20, filled = false): ReactElem
 /** O ícone de destaque colorido (IRIS-446). */
 export function renderDestaque(size = 28): ReactElement {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" data-icon="destaque">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" strokeWidth={TRACO_DO_DESTAQUE} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" data-icon="destaque">
       {desenhar(DESTAQUE)}
     </svg>
   );
