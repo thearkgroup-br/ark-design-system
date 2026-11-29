@@ -2,6 +2,12 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.11.0
+
+### Adicionado
+- Componente `PasswordField`: campo de senha com botão de olho ("Mostrar senha" / "Ocultar senha"), escondida de início e de novo ao enviar (IRIS-426).
+- Ícones `eye` e `eyeOff`.
+
 ## 0.10.0
 
 ### Adicionado

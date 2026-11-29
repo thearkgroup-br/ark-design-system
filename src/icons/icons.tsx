@@ -5,7 +5,7 @@ export const ICON_NAMES = [
   'home', 'store', 'menu', 'users', 'user', 'plus', 'search', 'close', 'chevronRight', 'chevronLeft', 'chevronDown',
   'check', 'info', 'alert', 'calendar', 'clock', 'lock', 'sun', 'moon', 'settings', 'logout', 'chart', 'code', 'pulse',
   'chat', 'whatsapp', 'mail', 'phone', 'pin', 'edit', 'trash', 'filter', 'external', 'arrowRight', 'heart', 'star',
-  'bow',
+  'bow', 'eye', 'eyeOff',
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];
@@ -46,6 +46,8 @@ const FORMAS: Record<Exclude<IconName, 'heart' | 'star'>, Forma[]> = {
   trash: [['polyline', { points: '3 6 5 6 21 6' }], ['path', { d: 'M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6' }], ['path', { d: 'M10 11v6M14 11v6' }], ['path', { d: 'M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2' }]],
   filter: [['polygon', { points: '22 3 2 3 10 12.5 10 19 14 21 14 12.5 22 3' }]],
   external: [['path', { d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' }], ['polyline', { points: '15 3 21 3 21 9' }], ['line', { x1: 10, y1: 14, x2: 21, y2: 3 }]],
+  eye: [['path', { d: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z' }], ['circle', { cx: 12, cy: 12, r: 3 }]],
+  eyeOff: [['path', { d: 'M9.9 5.2A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.1 4M6.1 6.1A17.4 17.4 0 0 0 2 12s3.6 7 10 7a10.3 10.3 0 0 0 4.3-.9' }], ['path', { d: 'M9.9 9.9a3 3 0 0 0 4.2 4.2' }], ['line', { x1: 3, y1: 3, x2: 21, y2: 21 }]],
   bow: [['path', { d: 'M12 12 4.5 7.5v9L12 12Z' }], ['path', { d: 'M12 12l7.5-4.5v9L12 12Z' }], ['circle', { cx: 12, cy: 12, r: 1.5 }], ['path', { d: 'M10.5 13.5 8 20' }], ['path', { d: 'M13.5 13.5 16 20' }]],
   arrowRight: [['line', { x1: 5, y1: 12, x2: 19, y2: 12 }], ['polyline', { points: '12 5 19 12 12 19' }]],
 };

@@ -17,8 +17,8 @@ describe('Icon', () => {
     expect(svg?.childElementCount).toBeGreaterThan(0);
   });
 
-  it('tem 37 ícones: os 35 da referência, o whatsapp (ARK-24) e o laço (IRIS-396)', () => {
-    expect(ICON_NAMES).toHaveLength(37);
+  it('tem 39 ícones: os 35 da referência, o whatsapp (ARK-24), o laço (IRIS-396) e os olhos (IRIS-426)', () => {
+    expect(ICON_NAMES).toHaveLength(39);
   });
 
   it('usa 20 px por padrão e aceita outro tamanho', () => {
