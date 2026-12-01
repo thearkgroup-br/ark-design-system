@@ -26,10 +26,10 @@ describe('formatarNota', () => {
 });
 
 describe('iniciais', () => {
-  it('pega a inicial das duas primeiras palavras do nome, sem as partículas', () => {
-    expect(iniciais('Cliente Teste Agora1')).toBe('CT');
+  it('pega a inicial da primeira e da última palavra do nome', () => {
+    expect(iniciais('Cliente Teste Agora1')).toBe('CA');
+    expect(iniciais('João Pedro Souza')).toBe('JS');
     expect(iniciais('Maria da Silva')).toBe('MS');
-    expect(iniciais('João Pedro Souza')).toBe('JP');
     expect(iniciais('Ana dos Santos e Souza')).toBe('AS');
     expect(iniciais('Da Silva')).toBe('DS');
     expect(iniciais('  rafa  ')).toBe('R');

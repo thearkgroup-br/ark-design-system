@@ -130,3 +130,7 @@ Decisões tomadas sem aprovação durante a noite de 25/10/2026. Em caso de dúv
 - Pedido do produto: "Cliente Teste Agora1" mostra "CT". A regra anterior (primeira e última) dava "CA".
 - As partículas só são puladas depois da primeira palavra. Em nome com três palavras ou mais, as iniciais mudam em relação à versão anterior.
 
+## Iniciais voltam à primeira e à última palavra (IRIS-451, 0.13.1)
+
+- A 0.13.0 usava as duas primeiras palavras por um erro no pedido. O defeito real era o perfil profissional mostrar "FP": o avatar recebia o rótulo da imagem no lugar do nome, e isso se corrige em quem usa o componente.
+- Vale de novo a regra anterior à 0.13.0: "Cliente Teste Agora1" → "CA", igual ao Perfil.
