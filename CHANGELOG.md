@@ -2,6 +2,11 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.13.0
+
+### Alterado
+- Iniciais do `Avatar` e do `iniciais()` (IRIS-451): agora são das duas primeiras palavras do nome, sem "de", "da", "do", "das", "dos" e "e" ("Cliente Teste Agora" → "CT"; antes, primeira e última, "CA"). "Maria da Silva" continua "MS".
+
 ## 0.12.1
 
 ### Corrigido

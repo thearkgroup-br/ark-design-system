@@ -124,3 +124,9 @@ Decisões tomadas sem aprovação durante a noite de 25/10/2026. Em caso de dúv
     - O D1 guarda um resumo do IP (SHA-256 com o segredo do Turnstile como sal), nunca o endereço. A tabela se cria sozinha no primeiro envio de cada isolate.
     - **`protecao` é obrigatório** em `criarFuncaoDeContato`: a conferência do hostname precisa da lista de domínios do site, e esquecer de passá-la deixaria a checagem desligada sem ninguém notar.
     - O campo armadilha já existia na tela e só fingia sucesso. Agora a Function também recusa (com falso 200) o corpo que o traga preenchido, para quem posta direto aproveitando o nome do campo no HTML.
+
+## Iniciais das duas primeiras palavras (IRIS-451, 0.13.0)
+
+- Pedido do produto: "Cliente Teste Agora1" mostra "CT". A regra anterior (primeira e última) dava "CA".
+- As partículas só são puladas depois da primeira palavra. Em nome com três palavras ou mais, as iniciais mudam em relação à versão anterior.
+

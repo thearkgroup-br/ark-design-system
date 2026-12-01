@@ -17,11 +17,15 @@ export function formatarNota(valor: number): string {
   return Number.isFinite(valor) ? NOTA.format(valor) : SEM_VALOR;
 }
 
-/** Primeira e última inicial, em maiúsculas ("Maria da Silva" → "MS"). */
+/** Partículas que não contam nas iniciais, quando vêm em minúsculas no meio do nome. */
+const PARTICULAS = new Set(['de', 'da', 'do', 'das', 'dos', 'e']);
+
+/** A inicial das duas primeiras palavras do nome, em maiúsculas ("Cliente Teste Agora" → "CT", "Maria da Silva" → "MS"). */
 export function iniciais(nome: string | undefined): string {
-  const partes = String(nome ?? '').trim().split(/\s+/).filter(Boolean);
+  const partes = String(nome ?? '')
+    .trim()
+    .split(/\s+/)
+    .filter((parte, posicao) => parte && (posicao === 0 || !PARTICULAS.has(parte.toLowerCase())));
   if (partes.length === 0) return '?';
-  const primeira = partes[0][0];
-  const ultima = partes.length > 1 ? partes[partes.length - 1][0] : '';
-  return (primeira + ultima).toUpperCase();
+  return (partes[0][0] + (partes[1]?.[0] ?? '')).toUpperCase();
 }
