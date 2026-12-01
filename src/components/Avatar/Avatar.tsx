@@ -8,7 +8,7 @@ export interface AvatarProps extends TestIdProps {
   size?: number;
 }
 
-/** Foto ou iniciais (primeira e última) de uma pessoa. Com foto, o texto alternativo é o nome. */
+/** Foto ou iniciais (das duas primeiras palavras) de uma pessoa. Com foto, o texto alternativo é o nome. */
 export function Avatar({ name, src, alt, size = 44, 'data-testid': testId }: AvatarProps) {
   return (
     <span className="ak-avatar" style={{ width: size, height: size, fontSize: Math.round(size * 0.36) }} data-testid={testId}>
