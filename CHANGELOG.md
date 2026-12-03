@@ -2,6 +2,12 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.15.1
+
+### Corrigido
+- `DataTable` num espaço estreito (painel aberto) rola para o lado em vez de quebrar o texto letra a letra.
+- As abas do `DetailPanel` não mostram mais barra de rolagem vertical.
+
 ## 0.15.0
 
 ### Adicionado
