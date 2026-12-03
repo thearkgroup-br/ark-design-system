@@ -37,6 +37,8 @@ export interface AppTopbarProps extends TestIdProps {
   onToggleTheme: (dark: boolean) => void;
   user?: { name: string; email?: string };
   userMenu?: UserMenuItem[];
+  /** Ação primária da tela à esquerda do sino (ex.: um botão "Cadastrar"). */
+  actions?: ReactNode;
 }
 
 /** Barra de cima do painel, fixa (sticky) na área da direita. O data-testid vai no header; as partes ganham `{base}-search`, `-alerts-link`, `-theme-button` e `-user-button`. */
@@ -52,6 +54,7 @@ export function AppTopbar({
   onToggleTheme,
   user,
   userMenu = [],
+  actions,
   'data-testid': testId,
 }: AppTopbarProps) {
   const [texto, setTexto] = useState('');
@@ -139,6 +142,7 @@ export function AppTopbar({
         )}
       </div>
       <div className="ak-apptop-actions">
+        {actions}
         {alertsHref ? (
           <a className="ak-apptop-icon" href={alertsHref} aria-label={alertasTexto} onClick={onAlerts} data-testid={testIdParte(testId, 'alerts-link')}>
             {sino}
