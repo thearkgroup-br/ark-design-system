@@ -17,6 +17,11 @@ export interface DataColumn<T> {
   render?: (row: T) => ReactNode;
   /** Primeira coluna do cartão no celular (título). Padrão: a primeira coluna. */
   primary?: boolean;
+  /**
+   * Some no computador enquanto o painel de detalhe está aberto (no cartão do celular continua). Uma tabela com
+   * colunas assim também não quebra o texto do cabeçalho.
+   */
+  secondary?: boolean;
 }
 
 export interface QuickFilter {
@@ -236,8 +241,8 @@ export function DataTable<T>({
           data-testid={testIdParte(testId, 'empty')}
         />
       ) : (
-        <div className="ak-dt-wrap">
-          <table className="ak-dt-table" data-testid={testId} aria-labelledby={`${idDoDom}-caption`}>
+        <div className={cx('ak-dt-wrap', columns.some((c) => c.secondary) && 'ak-dt-wrap-compacta')}>
+          <table className={cx('ak-dt-table', columns.some((c) => c.secondary) && 'ak-dt-compacta')} data-testid={testId} aria-labelledby={`${idDoDom}-caption`}>
             <caption id={`${idDoDom}-caption`} className="ak-sr">
               {caption}
             </caption>
@@ -249,7 +254,7 @@ export function DataTable<T>({
                   </th>
                 )}
                 {columns.map((c) => (
-                  <th key={c.key} scope="col" className={`ak-al-${c.align ?? 'left'}`}>
+                  <th key={c.key} scope="col" className={cx(`ak-al-${c.align ?? 'left'}`, c.secondary && 'ak-dt-sec')}>
                     {c.label}
                   </th>
                 ))}
@@ -280,7 +285,7 @@ export function DataTable<T>({
                       </td>
                     )}
                     {columns.map((c) => (
-                      <td key={c.key} data-label={c.label} data-primary={c === primaria ? 'true' : undefined} className={`ak-al-${c.align ?? 'left'}`}>
+                      <td key={c.key} data-label={c.label} data-primary={c === primaria ? 'true' : undefined} className={cx(`ak-al-${c.align ?? 'left'}`, c.secondary && 'ak-dt-sec')}>
                         {celula(c, row)}
                       </td>
                     ))}

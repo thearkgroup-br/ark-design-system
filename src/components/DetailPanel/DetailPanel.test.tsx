@@ -356,3 +356,59 @@ describe('DetailPanel em modo edição', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('DetailPanel dentro do AppShell', () => {
+  it('abre espaço no conteúdo e conta a largura da barra de rolagem; ao fechar, solta', () => {
+    const conteudo = (aberto: boolean) => (
+      <div className="ak-shell">
+        <div className="ak-shell-main">
+          <DetailPanel open={aberto} title="x" onClose={() => {}} data-testid="p">
+            corpo
+          </DetailPanel>
+        </div>
+      </div>
+    );
+    const { rerender, container } = render(conteudo(true));
+    const shell = container.querySelector<HTMLElement>('.ak-shell')!;
+    expect(shell).toHaveClass('ak-shell-painel');
+    // No jsdom não há layout: a barra mede 0.
+    expect(shell.style.getPropertyValue('--ak-scrollbar')).toBe('0px');
+    rerender(conteudo(false));
+    expect(shell).not.toHaveClass('ak-shell-painel');
+  });
+});
+
+describe('DetailPanel: barra de rolagem que aparece depois', () => {
+  it('mede de novo quando o conteúdo muda de tamanho e para de olhar ao fechar', () => {
+    let aoMudar = () => {};
+    const parar = vi.fn();
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(aviso: () => void) {
+          aoMudar = aviso;
+        }
+        observe() {}
+        disconnect = parar;
+      },
+    );
+    const conteudo = (aberto: boolean) => (
+      <div className="ak-shell">
+        <div className="ak-shell-main">
+          <div className="ak-shell-content">
+            <DetailPanel open={aberto} title="x" onClose={() => {}} />
+          </div>
+        </div>
+      </div>
+    );
+    const { rerender, container } = render(conteudo(true));
+    const main = container.querySelector<HTMLElement>('.ak-shell-main')!;
+    Object.defineProperty(main, 'offsetWidth', { value: 615, configurable: true });
+    Object.defineProperty(main, 'clientWidth', { value: 600, configurable: true });
+    act(() => aoMudar());
+    expect(container.querySelector<HTMLElement>('.ak-shell')!.style.getPropertyValue('--ak-scrollbar')).toBe('15px');
+    rerender(conteudo(false));
+    expect(parar).toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+});

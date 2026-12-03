@@ -243,9 +243,17 @@ export function DetailPanel({
     if (!open) return;
     const antes = document.activeElement as HTMLElement | null;
     painel.current?.focus();
-    const shell = painel.current?.closest('.ak-shell');
+    const shell = painel.current?.closest<HTMLElement>('.ak-shell');
     shell?.classList.add('ak-shell-painel');
+    // A largura da barra de rolagem do conteúdo fica livre à direita do painel; ela pode aparecer depois (a lista carrega).
+    const rolagem = shell?.querySelector<HTMLElement>('.ak-shell-main');
+    const medir = () => shell?.style.setProperty('--ak-scrollbar', `${rolagem ? rolagem.offsetWidth - rolagem.clientWidth : 0}px`);
+    medir();
+    const conteudo = shell?.querySelector('.ak-shell-content');
+    const observador = conteudo && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(medir) : null;
+    if (conteudo) observador?.observe(conteudo);
     return () => {
+      observador?.disconnect();
       shell?.classList.remove('ak-shell-painel');
       if (antes && document.contains(antes)) antes.focus();
     };

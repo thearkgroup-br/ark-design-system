@@ -19,6 +19,8 @@ export interface UserMenuItem {
   label: string;
   href?: string;
   onSelect?: () => void;
+  /** Aparece, mas não dá para escolher (ex.: "Sair (precisa de internet)"). */
+  disabled?: boolean;
 }
 
 export interface AppTopbarProps extends TestIdProps {
@@ -174,12 +176,12 @@ export function AppTopbar({
                   {user.email && <span>{user.email}</span>}
                 </div>
                 {userMenu.map((m) =>
-                  m.href ? (
+                  m.href && !m.disabled ? (
                     <a key={m.id} role="menuitem" className="ak-apptop-item" href={m.href} onClick={() => { fecharMenu(); m.onSelect?.(); }} data-testid={testIdParte(testId, `${m.id}-link`)}>
                       {m.label}
                     </a>
                   ) : (
-                    <button key={m.id} type="button" role="menuitem" className="ak-apptop-item" onClick={() => { fecharMenu(); m.onSelect?.(); }} data-testid={testIdParte(testId, `${m.id}-button`)}>
+                    <button key={m.id} type="button" role="menuitem" disabled={m.disabled} className="ak-apptop-item" onClick={() => { fecharMenu(); m.onSelect?.(); }} data-testid={testIdParte(testId, `${m.id}-${m.href ? 'link' : 'button'}`)}>
                       {m.label}
                     </button>
                   ),
