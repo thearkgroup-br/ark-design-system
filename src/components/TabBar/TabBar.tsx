@@ -9,6 +9,8 @@ export interface TabBarProps extends TestIdProps {
   onNavigate?: (id: string) => void;
   /** Nome da navegação para o leitor de tela. Padrão "Navegação principal". */
   label?: string;
+  /** Itens com href navegam pelo app (sem recarregar) em vez de pela página. */
+  spa?: boolean;
 }
 
 const PADRAO: NavItem[] = [
@@ -18,13 +20,13 @@ const PADRAO: NavItem[] = [
 ];
 
 /** Barra fixa de abas no rodapé do app. O data-testid vai no nav; cada aba ganha `{base}-{id}-tab`. */
-export function TabBar({ items = PADRAO, active, onNavigate, label, 'data-testid': testId }: TabBarProps) {
+export function TabBar({ items = PADRAO, active, onNavigate, label, spa, 'data-testid': testId }: TabBarProps) {
   const [escolhido, definir] = useControllable<string>(active, items[0]?.id ?? '', onNavigate);
   const atual = itemAtual(items, escolhido);
   return (
     <nav className="ak-tabbar" aria-label={label || 'Navegação principal'} data-testid={testId}>
       {items.map((t) => (
-        <Destino key={t.id} item={t} atual={t.id === atual} className="ak-tab" testId={testIdParte(testId, `${t.id}-tab`)} aoEscolher={definir}>
+        <Destino key={t.id} item={t} atual={t.id === atual} className="ak-tab" testId={testIdParte(testId, `${t.id}-tab`)} aoEscolher={definir} semRecarregar={spa}>
           {renderIcon(t.icon, 24)}
           <span>{t.label}</span>
         </Destino>

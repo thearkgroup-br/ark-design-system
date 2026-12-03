@@ -1,0 +1,4 @@
+.ak-loading { font-family: var(--font-sans); color: var(--ink); }
+.ak-loading-skeleton { display: flex; flex-direction: column; gap: var(--space-3); }
+.ak-loading-slow { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.ak-loading-text { margin: 0; font: var(--text-body); color: var(--ink); max-width: 56ch; }

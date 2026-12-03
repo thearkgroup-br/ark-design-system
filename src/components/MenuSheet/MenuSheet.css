@@ -1,0 +1,1 @@
+.ak-menusheet { display: flex; flex-direction: column; gap: var(--space-1); max-height: 60dvh; overflow-y: auto; margin: 0 calc(var(--space-2) * -1); padding: 0 var(--space-2); }
