@@ -113,3 +113,23 @@ describe('TabBar', () => {
     expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeEmptyDOMElement();
   });
 });
+
+describe('TabBar (CSS)', () => {
+  const ler = async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    return readFileSync(resolve(__dirname, 'TabBar.css'), 'utf8');
+  };
+
+  it('o rótulo fica numa linha só e, se não couber, termina em reticências', async () => {
+    const css = await ler();
+    expect(css).toMatch(/\.ak-tab span \{[^}]*max-width: 100%;[^}]*overflow: hidden;[^}]*text-overflow: ellipsis;[^}]*white-space: nowrap;/);
+    expect(css).not.toMatch(/overflow-wrap: anywhere/);
+  });
+
+  it('a aba se ajusta ao rótulo antes de cortar: o espaço se divide a partir da largura de cada um', async () => {
+    const css = await ler();
+    expect(css).toMatch(/\.ak-tabbar \{ display: flex;/);
+    expect(css).toMatch(/\.ak-tab \{[^}]*flex: 1 1 auto;[^}]*min-width: var\(--size-touch\);/);
+  });
+});
