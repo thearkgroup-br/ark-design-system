@@ -2,6 +2,19 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.15.0
+
+### Adicionado
+- `DetailPanel` com modo edição: formulário em `children` ligado pelo hook `useDetailForm`, rodapé fixo, spinner sem duplo envio, erro do servidor em `Alert` no painel, e sucesso que fecha (ou volta para leitura, `afterSave`) com toast.
+- Modo cadastrar (`mode="create"` e `thing`): título "Cadastrar <coisa>". Modo leitura com botão "Editar".
+- Guarda de alteração não salva também para trocar de linha e sair da tela (`leaveRequest`, `onDirtyChange`) e para recarregar a aba.
+
+### Alterado
+- O botão de descarte do diálogo passa a dizer "Sim, descartar" (antes, "Descartar alterações"). O data-testid não muda.
+
+### Compatível
+- `DetailPanel` só de leitura e com `onSave` síncrono seguem iguais.
+
 ## 0.14.1
 
 ### Corrigido
