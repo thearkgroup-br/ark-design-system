@@ -2,6 +2,12 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.15.3
+
+### Corrigido
+- `AppShell`: a barra de cima saiu da área que rola e vai até a borda da janela; antes, a barra de rolagem do conteúdo deixava uma faixa cinza ao lado dela, em cima do painel. O conteúdo rola em `.ak-shell-scroll`.
+- `DetailPanel` aberto começa exatamente embaixo da barra de cima (a altura é medida), encosta na borda direita e rola sozinho; a barra de rolagem da lista fica à esquerda dele.
+
 ## 0.15.2
 
 ### Corrigido

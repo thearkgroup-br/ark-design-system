@@ -74,6 +74,14 @@ describe('AppShell', () => {
     expect(screen.getByTestId('o')).toBeInTheDocument();
   });
 
+  it('a barra de cima fica fora da área que rola: vai até a borda e o conteúdo rola embaixo dela', () => {
+    render(<Tela />);
+    const rolagem = screen.getByTestId('s-content').parentElement!;
+    expect(rolagem).toHaveClass('ak-shell-scroll');
+    expect(rolagem).not.toContainElement(screen.getByTestId('top'));
+    expect(screen.getByTestId('top').parentElement).toHaveClass('ak-shell-main');
+  });
+
   it('o "Mais" da barra de baixo abre o menu inteiro e escolher um destino fecha o sheet', async () => {
     const onNavigate = vi.fn();
     render(<Tela onNavigate={onNavigate} />);

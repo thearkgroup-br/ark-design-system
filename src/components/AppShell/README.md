@@ -1,6 +1,6 @@
 # AppShell
 
-Casca do painel (Zenno, Somma): menu lateral fixo de 264 px com rolagem própria, barra de cima fixa e conteúdo que rola separado (máx. 1240 px, padding 28 px). Abaixo de 860 px o menu vira a barra de baixo com 4 itens e "Mais", que abre o menu inteiro em sheet (`MenuSheet`).
+Casca do painel (Zenno, Somma): menu lateral fixo de 264 px com rolagem própria, barra de cima fixa, de ponta a ponta, e conteúdo que rola separado embaixo dela (máx. 1240 px, padding 28 px). Abaixo de 860 px o menu vira a barra de baixo com 4 itens e "Mais", que abre o menu inteiro em sheet (`MenuSheet`).
 
 ```tsx
 <AppShell brand="zenno" groups={GRUPOS} active="products" onNavigate={ir}

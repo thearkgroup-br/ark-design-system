@@ -60,9 +60,11 @@ export function AppShell({ brand, groups, active, onNavigate, mobileItems, stora
       </div>
       <div className="ak-shell-main">
         {topbar}
-        <main className="ak-shell-content" id={idConteudo} tabIndex={-1} data-testid={testIdParte(testId, 'content')}>
-          <div className="ak-shell-page">{children}</div>
-        </main>
+        <div className="ak-shell-scroll">
+          <main className="ak-shell-content" id={idConteudo} tabIndex={-1} data-testid={testIdParte(testId, 'content')}>
+            <div className="ak-shell-page">{children}</div>
+          </main>
+        </div>
       </div>
       <div className="ak-shell-tabs">
         <TabBar

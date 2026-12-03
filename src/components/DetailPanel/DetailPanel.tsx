@@ -245,16 +245,18 @@ export function DetailPanel({
     painel.current?.focus();
     const shell = painel.current?.closest<HTMLElement>('.ak-shell');
     shell?.classList.add('ak-shell-painel');
-    // A largura da barra de rolagem do conteúdo fica livre à direita do painel; ela pode aparecer depois (a lista carrega).
-    const rolagem = shell?.querySelector<HTMLElement>('.ak-shell-main');
-    const medir = () => shell?.style.setProperty('--ak-scrollbar', `${rolagem ? rolagem.offsetWidth - rolagem.clientWidth : 0}px`);
+    // O painel começa embaixo da barra de cima, na altura que ela tiver (a busca pode quebrar a linha).
+    const topo = shell?.querySelector<HTMLElement>('.ak-apptop');
+    const medir = () => {
+      if (topo?.offsetHeight) shell?.style.setProperty('--ak-topbar-h', `${topo.offsetHeight}px`);
+    };
     medir();
-    const conteudo = shell?.querySelector('.ak-shell-content');
-    const observador = conteudo && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(medir) : null;
-    if (conteudo) observador?.observe(conteudo);
+    const observador = topo && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(medir) : null;
+    if (topo) observador?.observe(topo);
     return () => {
       observador?.disconnect();
       shell?.classList.remove('ak-shell-painel');
+      shell?.style.removeProperty('--ak-topbar-h');
       if (antes && document.contains(antes)) antes.focus();
     };
   }, [open]);

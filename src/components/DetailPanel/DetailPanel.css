@@ -9,7 +9,7 @@
 .ak-detail-tab { font: inherit; min-height: var(--size-touch); padding: 0 12px; border: none; background: transparent; color: var(--ink-muted); font-size: 14px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
 .ak-detail-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 .ak-detail-tab[aria-selected="true"] { color: var(--ink); font-weight: 800; border-bottom-color: var(--brand); }
-.ak-detail-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+.ak-detail-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
 .ak-detail-foot { display: flex; justify-content: flex-end; gap: var(--space-3); padding: var(--space-4) var(--space-5) max(var(--space-4), env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface); }
 @media (max-width: 859px) {
   .ak-detail { top: 0; width: 100%; z-index: 40; border-left: none; box-shadow: none; }
