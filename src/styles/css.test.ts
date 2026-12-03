@@ -153,3 +153,75 @@ describe('CSS dos componentes', () => {
     for (const css of componentes) expect(indice).toContain(`@import '${css}';`);
   });
 });
+
+describe('fundos e bordas na cor da marca (WCAG 1.4.11)', () => {
+  const tokens = JSON.parse(readFileSync(CAMINHO_JSON, 'utf8'));
+  const lista: { name: string; value: Record<string, string> }[] = tokens.color.tokens;
+  const cor = (nome: string, tema: string) => lista.find((t) => t.name === nome)!.value[tema];
+  const claros = Object.keys(lista[0].value).filter((t) => !t.endsWith('-escuro'));
+  const FUNDOS = ['surface', 'bg'];
+  const luz = (hex: string): number => {
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contraste = (a: string, b: string): number => {
+    const [claro, escuro] = [luz(a), luz(b)].sort((x, y) => y - x);
+    return (claro + 0.05) / (escuro + 0.05);
+  };
+  const regras = arquivosCss(SRC)
+    .filter((f) => f !== CAMINHO_CSS)
+    .flatMap((f) => [...semComentarios(readFileSync(f, 'utf8')).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, seletor, corpo]) => ({ seletor: seletor.trim(), corpo })));
+  /** O token da marca (ou do foco) que desenha a borda, a barra, o anel ou o controle nativo da regra. */
+  const contorno = (corpo: string) => [...corpo.matchAll(/(?:^|;)\s*(?:border(?!-radius)[a-z-]*|outline[a-z-]*|box-shadow|accent-color)\s*:[^;]*?var\(--((?:brand|focus)[\w-]*)/g)].map((m) => m[1]);
+  const reprovados = (token: string, temas: string[]) =>
+    temas.flatMap((tema) =>
+      FUNDOS.flatMap((fundo) => {
+        const razao = contraste(cor(token, tema), cor(fundo, tema));
+        return razao < 3 ? [`${token} no ${tema} sobre ${fundo}: ${razao.toFixed(2)}`] : [];
+      }),
+    );
+
+  const bordas = regras.flatMap((r) => contorno(r.corpo).filter((t) => t !== 'brand-soft-line').map((t) => [r.seletor, t]));
+
+  it('há borda e foco na cor da marca para conferir', () => {
+    expect(bordas.map(([seletor]) => seletor)).toEqual(expect.arrayContaining(['.ak-btn:focus-visible', '.ak-chip-btn[aria-pressed="true"]']));
+  });
+
+  it.each(bordas)('%s: a borda, a barra ou o foco têm 3:1 nos temas claros', (_seletor, token) => {
+    expect(reprovados(token, claros)).toEqual([]);
+  });
+
+  // Controles e estados de seleção pintados com a marca: o fundo dourado sozinho tem 1,85:1 (o suave, 1,07:1), então o
+  // contorno é que precisa separar o controle da página.
+  const CONTROLES = [
+    '.ak-btn-primary',
+    '.ak-btn-soft',
+    '.ak-btn-secondary',
+    '.ak-iconbtn-solid',
+    '.ak-switch[aria-checked="true"]',
+    '.ak-check-input:checked + .ak-check-box',
+    '.ak-choice[aria-checked="true"] .ak-check-box',
+    '.ak-choice[aria-checked="true"]',
+    '.ak-chip-btn[aria-pressed="true"]',
+    '.ak-sidenav-item[aria-current="page"]',
+    '.ak-org-option[aria-selected="true"]',
+    '.ak-dt-row-active, .ak-dt-row-active:hover',
+  ];
+
+  it.each(CONTROLES)('%s tem contorno de 3:1 no tema claro da Somma', (controle) => {
+    const doControle = regras.filter((r) => r.seletor === controle);
+    const tokensDoContorno = doControle.flatMap((r) => [...r.corpo.matchAll(/(?:^|;)\s*(?:border(?!-radius)[a-z-]*|box-shadow)\s*:[^;]*?var\(--([\w-]+)/g)].map((m) => m[1]));
+    expect(tokensDoContorno.length, `${controle} sem borda nem anel`).toBeGreaterThan(0);
+    expect(tokensDoContorno.filter((t) => reprovados(t, ['somma']).length === 0).length, `${controle}: ${tokensDoContorno.flatMap((t) => reprovados(t, ['somma'])).join(', ')}`).toBeGreaterThan(0);
+  });
+
+  it('fora da Somma clara nada muda: o contorno é a própria cor do fundo', () => {
+    for (const tema of Object.keys(lista[0].value).filter((t) => t !== 'somma')) {
+      expect([tema, cor('brand-line', tema)]).toEqual([tema, cor('brand', tema)]);
+      expect([tema, cor('brand-soft-line', tema)]).toEqual([tema, cor('brand-soft', tema)]);
+    }
+  });
+});

@@ -1,6 +1,6 @@
 {
   "name": "ark-design-system",
-  "version": "0.15.5",
+  "version": "0.15.6",
   "description": "Tokens e componentes React da The Ark Group.",
   "private": true,
   "type": "module",

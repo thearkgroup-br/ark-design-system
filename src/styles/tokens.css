@@ -67,6 +67,8 @@
   --brand-soft: #EDEDEF;
   --brand-ink: #0C0C0E;
   --brand-text: #0C0C0E;
+  --brand-line: #0C0C0E;
+  --brand-soft-line: #EDEDEF;
   --focus: #0C0C0E;
   --success-soft: #E3F4EA;
   --success-ink: #14532D;
@@ -101,6 +103,8 @@
   --brand-soft: #27272A;
   --brand-ink: #F4F4F5;
   --brand-text: #FFFFFF;
+  --brand-line: #FFFFFF;
+  --brand-soft-line: #27272A;
   --focus: #FFFFFF;
   --success-soft: #12301F;
   --success-ink: #8FE0AE;
@@ -135,6 +139,8 @@
   --brand-soft: #EEEAFD;
   --brand-ink: #3A26A0;
   --brand-text: #4F36C9;
+  --brand-line: #4F36C9;
+  --brand-soft-line: #EEEAFD;
   --focus: #2F6BFF;
   --success-soft: #E3F4EA;
   --success-ink: #14532D;
@@ -169,6 +175,8 @@
   --brand-soft: #2A2350;
   --brand-ink: #C9BFFF;
   --brand-text: #A99BF7;
+  --brand-line: #A99BF7;
+  --brand-soft-line: #2A2350;
   --focus: #8FB0FF;
   --success-soft: #12301F;
   --success-ink: #8FE0AE;
@@ -203,6 +211,8 @@
   --brand-soft: #FFEDD5;
   --brand-ink: #9A3412;
   --brand-text: #C2410C;
+  --brand-line: #C2410C;
+  --brand-soft-line: #FFEDD5;
   --focus: #C2410C;
   --success-soft: #E3F4EA;
   --success-ink: #14532D;
@@ -237,6 +247,8 @@
   --brand-soft: #3B1D0C;
   --brand-ink: #FDBA74;
   --brand-text: #FB923C;
+  --brand-line: #FB923C;
+  --brand-soft-line: #3B1D0C;
   --focus: #FB923C;
   --success-soft: #12301F;
   --success-ink: #8FE0AE;
@@ -271,6 +283,8 @@
   --brand-soft: #E3F5F2;
   --brand-ink: #075E57;
   --brand-text: #0C7A71;
+  --brand-line: #0C7A71;
+  --brand-soft-line: #E3F5F2;
   --focus: #0C7A71;
   --success-soft: #E3F4EA;
   --success-ink: #14532D;
@@ -305,6 +319,8 @@
   --brand-soft: #123A36;
   --brand-ink: #9BEBE1;
   --brand-text: #5CD6C9;
+  --brand-line: #5CD6C9;
+  --brand-soft-line: #123A36;
   --focus: #5CD6C9;
   --success-soft: #12301F;
   --success-ink: #8FE0AE;
@@ -339,6 +355,8 @@
   --brand-soft: #FFF6D6;
   --brand-ink: #6B4E00;
   --brand-text: #6B4E00;
+  --brand-line: #8F6900;
+  --brand-soft-line: #8F6900;
   --focus: #6B4E00;
   --success-soft: #E3F4EA;
   --success-ink: #14532D;
@@ -373,6 +391,8 @@
   --brand-soft: #2A2205;
   --brand-ink: #F4C542;
   --brand-text: #F4B400;
+  --brand-line: #F4B400;
+  --brand-soft-line: #2A2205;
   --focus: #F4B400;
   --success-soft: #12301F;
   --success-ink: #8FE0AE;
@@ -407,6 +427,8 @@
   --brand-soft: #E6EDFD;
   --brand-ink: #1E3A8A;
   --brand-text: #1D4ED8;
+  --brand-line: #1D4ED8;
+  --brand-soft-line: #E6EDFD;
   --focus: #1D4ED8;
   --success-soft: #E3F4EA;
   --success-ink: #14532D;
@@ -441,6 +463,8 @@
   --brand-soft: #14254A;
   --brand-ink: #C7D6FF;
   --brand-text: #7AA2FF;
+  --brand-line: #7AA2FF;
+  --brand-soft-line: #14254A;
   --focus: #7AA2FF;
   --success-soft: #12301F;
   --success-ink: #8FE0AE;

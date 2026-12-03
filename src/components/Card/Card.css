@@ -3,7 +3,7 @@
 .ak-card-sm { padding: var(--space-4); border-radius: var(--radius-lg); }
 .ak-card-sunken { background: var(--surface-sunken); border-color: transparent; }
 .ak-card-outline { background: transparent; }
-.ak-card-brand { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.ak-card-brand { background: var(--brand); color: var(--on-brand); border-color: var(--brand-line); }
 .ak-card-brand .ak-card-text, .ak-card-brand .ak-card-footer, .ak-card-brand .ak-num { color: var(--on-brand); }
 .ak-card-link { cursor: pointer; transition: border-color .15s; }
 .ak-card-link:hover { border-color: var(--line-control); }

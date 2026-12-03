@@ -2,6 +2,11 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.15.6
+
+### Corrigido
+- Fundo e borda dourados legíveis no tema `somma` (claro): o botão primário, o `soft` e o `IconButton` sólido, a caixa e o interruptor marcados, o chip e o cartão de escolha selecionados, o item atual do `SideNav` e do `OrgSwitcher`, a linha aberta e as caixas da `DataTable`, a aba do `DetailPanel`, o `PlanCard` em destaque, o `StatBand` e o `Card` de marca separavam-se da página com 1,85:1 (o fundo suave, 1,07:1). Ganham contorno nos tokens novos `--brand-line` e `--brand-soft-line` (#8F6900 na Somma clara, 4,6:1 ou mais sobre bg e surface). Nos outros temas os dois valem a própria cor do fundo e nada muda. O foco já usava `--focus` (âmbar escuro) e continua igual.
+
 ## 0.15.5
 
 ### Corrigido

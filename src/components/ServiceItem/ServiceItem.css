@@ -3,8 +3,8 @@
   background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-lg); padding: 14px var(--space-4); cursor: pointer; }
 .ak-choice:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .ak-choice-center { align-items: center; min-height: 60px; }
-.ak-choice[aria-checked="true"] { border-color: var(--brand); }
-.ak-choice[aria-checked="true"] .ak-check-box { background: var(--brand); border-color: var(--brand); }
+.ak-choice[aria-checked="true"] { border-color: var(--brand-line); }
+.ak-choice[aria-checked="true"] .ak-check-box { background: var(--brand); border-color: var(--brand-line); }
 .ak-choice-wrap { display: flex; align-items: flex-start; gap: var(--space-2); }
 .ak-choice-wrap > .ak-choice { flex: 1 1 auto; min-width: 0; }
 .ak-radio { border-radius: var(--radius-full); }
