@@ -254,6 +254,21 @@ describe('DetailPanel em modo edição', () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 
+  it('trocar o formulário (outro item) mantém o rodapé ligado ao novo', async () => {
+    const a = vi.fn(async () => false);
+    const b = vi.fn(async () => false);
+    const tela = (chave: string, salvar: () => Promise<boolean>) => (
+      <DetailPanel open data-testid="p" title="x" itemKey={chave} onClose={() => {}}>
+        <Formulario key={chave} salvar={salvar} />
+      </DetailPanel>
+    );
+    const { rerender } = render(tela('a', a));
+    rerender(tela('b', b));
+    await userEvent.click(screen.getByTestId('form-save'));
+    expect(a).not.toHaveBeenCalled();
+    expect(b).toHaveBeenCalledTimes(1);
+  });
+
   it('useDetailForm fora de um painel salva pelo próprio formulário', async () => {
     const salvar = vi.fn(async () => {});
     render(<Formulario salvar={salvar} />);

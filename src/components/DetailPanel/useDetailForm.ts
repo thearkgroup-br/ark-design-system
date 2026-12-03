@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, type FormEvent } from 'react';
+import { useCallback, useContext, useId, useLayoutEffect, useRef, type FormEvent } from 'react';
 import { ContextoDoPainel, type ResultadoDoSalvar } from './contexto';
 
 export interface DetailFormOptions {
@@ -35,7 +35,8 @@ export function useDetailForm({ onSave, dirty = false, saveLabel, saveTestId }: 
   useLayoutEffect(() => {
     registrar?.({ dirty, saveLabel, saveTestId, onSave: salvarSempreAtual });
   }, [registrar, dirty, saveLabel, saveTestId, salvarSempreAtual]);
-  useEffect(() => () => registrar?.(null), [registrar]);
+  // Layout effect: ao trocar de formulário, a saída do antigo roda antes de o novo se registrar.
+  useLayoutEffect(() => () => registrar?.(null), [registrar]);
 
   return {
     formProps: {
