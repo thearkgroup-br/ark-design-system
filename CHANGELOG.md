@@ -2,6 +2,11 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.15.5
+
+### Corrigido
+- Texto na cor da marca legível no tema `somma` (claro): a aba ativa da `TabBar`, `Eyebrow`, `.ak-num`, o "+" do `Accordion`, os itens do `PlanCard` e o realce de `SiteHeader` e `ActionBar` pintavam com `--brand` (dourado, 1,85:1 sobre branco). Passam a usar o token novo `--brand-text`, que na Somma clara é o âmbar escuro (#6B4E00, 7,7:1) e nos outros temas é a própria cor da marca (nada muda neles). `--brand` continua para fundo, borda e controle.
+
 ## 0.15.4
 
 ### Corrigido

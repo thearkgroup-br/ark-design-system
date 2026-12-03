@@ -7,4 +7,4 @@
 .ak-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ak-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .ak-tab svg { display: block; }
-.ak-tab[aria-current="page"] { color: var(--brand); font-weight: 800; }
+.ak-tab[aria-current="page"] { color: var(--brand-text); font-weight: 800; }

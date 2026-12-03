@@ -7,7 +7,7 @@ export interface IconProps extends TestIdProps {
   size?: number;
   /** Preenche coração e estrela. */
   filled?: boolean;
-  /** Cor do ícone. Use sempre um token: `var(--brand)`. Sem ela, pega a cor do texto. */
+  /** Cor do ícone. Use sempre um token: `var(--brand-text)` na cor da marca. Sem ela, pega a cor do texto. */
   color?: string;
   /** Só quando o ícone sozinho carrega significado; sem label ele é escondido do leitor de tela. */
   label?: string;
