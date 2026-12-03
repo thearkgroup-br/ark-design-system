@@ -25,12 +25,12 @@
 .ak-dt-table td[data-primary="true"] { font-weight: 700; }
 .ak-dt-check { width: var(--size-touch); padding: 0 0 0 8px !important; }
 .ak-dt-box { display: inline-flex; align-items: center; justify-content: center; width: var(--size-touch); height: var(--size-touch); cursor: pointer; }
-.ak-dt-box input { width: 20px; height: 20px; margin: 0; accent-color: var(--brand); cursor: pointer; }
+.ak-dt-box input { width: 20px; height: 20px; margin: 0; accent-color: var(--brand-line); cursor: pointer; }
 .ak-dt-box input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .ak-dt-row-click { cursor: pointer; }
 .ak-dt-row-click:hover { background: var(--surface-sunken); }
 .ak-dt-row:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
-.ak-dt-row-active, .ak-dt-row-active:hover { background: var(--brand-soft); box-shadow: inset 4px 0 0 var(--brand); }
+.ak-dt-row-active, .ak-dt-row-active:hover { background: var(--brand-soft); box-shadow: inset 4px 0 0 var(--brand-line); }
 .ak-dt-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2); font-size: 14px; color: var(--ink-muted); }
 .ak-dt-pager-text { margin-right: var(--space-2); font-variant-numeric: tabular-nums; }
 .ak-dt-pager .ak-btn { gap: 4px; }
@@ -49,6 +49,6 @@
   .ak-dt-table td[data-primary="true"]::before { display: none; }
   .ak-dt-table td.ak-dt-check { position: absolute; top: 4px; right: 4px; width: auto; padding: 0 !important; }
   .ak-dt-table td.ak-dt-check::before { display: none; }
-  .ak-dt-row-active, .ak-dt-row-active:hover { box-shadow: inset 4px 0 0 var(--brand); }
+  .ak-dt-row-active, .ak-dt-row-active:hover { box-shadow: inset 4px 0 0 var(--brand-line); }
   .ak-dt-pager { justify-content: space-between; }
 }
