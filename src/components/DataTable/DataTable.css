@@ -15,6 +15,13 @@
 .ak-dt-table .ak-al-right { text-align: right; font-variant-numeric: tabular-nums; }
 .ak-dt-table .ak-al-center { text-align: center; }
 .ak-dt-table tbody tr:last-child td { border-bottom: none; }
+.ak-dt-compacta thead th { white-space: nowrap; }
+/* Com colunas que somem, a área não pode ser contêiner de consulta: o Chromium deixa a tabela com tamanho zero quando elas voltam. */
+.ak-dt-wrap-compacta { container-type: normal; }
+/* Painel de detalhe aberto no computador: as colunas secundárias dão lugar às principais. */
+@media (min-width: 860px) {
+  .ak-shell-painel .ak-dt-sec { display: none; }
+}
 .ak-dt-table td[data-primary="true"] { font-weight: 700; }
 .ak-dt-check { width: var(--size-touch); padding: 0 0 0 8px !important; }
 .ak-dt-box { display: inline-flex; align-items: center; justify-content: center; width: var(--size-touch); height: var(--size-touch); cursor: pointer; }

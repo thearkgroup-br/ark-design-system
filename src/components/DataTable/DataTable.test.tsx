@@ -119,3 +119,17 @@ describe('DataTable: teclado, página e filtros', () => {
     vi.useRealTimers();
   });
 });
+
+describe('DataTable: colunas secundárias', () => {
+  it('marca a coluna e a tabela; sem coluna secundária, nada muda', () => {
+    const props = { 'data-testid': 't', product: 'Zenno', caption: 'x', rows: LINHAS, getRowId: (r: Linha) => r.id };
+    const { rerender, container } = render(<DataTable<Linha> {...props} columns={COLUNAS} />);
+    expect(screen.getByTestId('t')).not.toHaveClass('ak-dt-compacta');
+    expect(container.querySelectorAll('.ak-dt-sec')).toHaveLength(0);
+    rerender(<DataTable<Linha> {...props} columns={[COLUNAS[0], { ...COLUNAS[1], secondary: true }]} />);
+    expect(screen.getByTestId('t')).toHaveClass('ak-dt-compacta');
+    expect(screen.getByTestId('t').parentElement).toHaveClass('ak-dt-wrap-compacta');
+    // o cabeçalho e uma célula por linha
+    expect(container.querySelectorAll('.ak-dt-sec')).toHaveLength(1 + LINHAS.length);
+  });
+});

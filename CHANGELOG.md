@@ -2,6 +2,15 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.15.2
+
+### Corrigido
+- `AppShell` com o painel de detalhe aberto: o topo continua da largura toda (a busca não encolhe mais) e só o conteúdo dá lugar ao painel; a barra de rolagem continua à vista.
+
+### Adicionado
+- `DataTable`: coluna com `secondary` some no computador enquanto o painel está aberto, e a tabela que tem uma não quebra o texto do cabeçalho. Sem `secondary`, nada muda.
+- `AppTopbar`: item do menu da conta com `disabled`.
+
 ## 0.15.1
 
 ### Corrigido

@@ -4,3 +4,5 @@ Barra de cima do painel (sticky): busca global (Ctrl K / ⌘ K; ignora maiúscul
 
 Props: `onSearch(term)`, `results` (`{ id, label, hint?, href?, onSelect? }[]`), `alerts`, `alertsHref`/`onAlerts`, `dark`, `onToggleTheme`, `user`, `userMenu` (`{ id, label, href?, onSelect? }[]`), `brand` (logo só no celular).
 data-testid: `-search-input`, `-alerts-link|button`, `-alerts-count`, `-theme-button`, `-user-button`, `-{id}-result-link|button`, `-{id}-link|button` (menu da conta).
+
+Item de `userMenu` com `disabled` aparece desativado.
