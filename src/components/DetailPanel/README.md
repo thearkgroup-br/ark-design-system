@@ -18,7 +18,7 @@ O formulário continua dono dos campos, das validações e do próprio `<form>`:
 
 ```tsx
 function Formulario() {
-  const painel = useDetailForm({ onSave: salvar, dirty, saveLabel: 'Salvar alterações' });
+  const painel = useDetailForm({ onSave: salvar, dirty, saveLabel: 'Salvar alterações', saveDisabled: !valido });
   return <form {...painel.formProps}>{campos}</form>;
 }
 

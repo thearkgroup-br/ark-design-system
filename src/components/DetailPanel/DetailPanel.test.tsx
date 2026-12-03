@@ -269,6 +269,26 @@ describe('DetailPanel em modo edição', () => {
     expect(b).toHaveBeenCalledTimes(1);
   });
 
+  it('saveDisabled desativa o botão do rodapé e o Enter', async () => {
+    const salvar = vi.fn(async () => {});
+    function Incompleto() {
+      const painel = useDetailForm({ onSave: salvar, saveDisabled: true });
+      return (
+        <form {...painel.formProps}>
+          <input aria-label="Nome" />
+        </form>
+      );
+    }
+    render(
+      <DetailPanel open data-testid="p" title="x" onClose={() => {}}>
+        <Incompleto />
+      </DetailPanel>,
+    );
+    expect(screen.getByTestId('p-save-button')).toBeDisabled();
+    await userEvent.type(screen.getByLabelText('Nome'), 'a{Enter}');
+    expect(salvar).not.toHaveBeenCalled();
+  });
+
   it('useDetailForm fora de um painel salva pelo próprio formulário', async () => {
     const salvar = vi.fn(async () => {});
     render(<Formulario salvar={salvar} />);

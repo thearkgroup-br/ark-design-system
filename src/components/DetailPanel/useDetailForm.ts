@@ -10,6 +10,8 @@ export interface DetailFormOptions {
   saveLabel?: string;
   /** data-testid do botão principal, quando o formulário já tem o seu. */
   saveTestId?: string;
+  /** Nada a salvar ainda (ou formulário incompleto): o botão fica desativado e o Enter não envia. */
+  saveDisabled?: boolean;
 }
 
 export interface DetailForm {
@@ -23,7 +25,7 @@ export interface DetailForm {
  * o painel ganha o rodapé "Cancelar" e "Salvar alterações", o spinner, o Alert de erro, a guarda de alteração
  * não salva e o toast. Fora de um painel, o `<form>` só chama o `onSave`.
  */
-export function useDetailForm({ onSave, dirty = false, saveLabel, saveTestId }: DetailFormOptions): DetailForm {
+export function useDetailForm({ onSave, dirty = false, saveLabel, saveTestId, saveDisabled }: DetailFormOptions): DetailForm {
   const painel = useContext(ContextoDoPainel);
   const idProprio = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const salvarAtual = useRef(onSave);
@@ -33,8 +35,8 @@ export function useDetailForm({ onSave, dirty = false, saveLabel, saveTestId }: 
   const salvarSempreAtual = useCallback(() => salvarAtual.current(), []);
   const registrar = painel?.registrar;
   useLayoutEffect(() => {
-    registrar?.({ dirty, saveLabel, saveTestId, onSave: salvarSempreAtual });
-  }, [registrar, dirty, saveLabel, saveTestId, salvarSempreAtual]);
+    registrar?.({ dirty, saveLabel, saveTestId, saveDisabled, onSave: salvarSempreAtual });
+  }, [registrar, dirty, saveLabel, saveTestId, saveDisabled, salvarSempreAtual]);
   // Layout effect: ao trocar de formulário, a saída do antigo roda antes de o novo se registrar.
   useLayoutEffect(() => () => registrar?.(null), [registrar]);
 
@@ -44,6 +46,7 @@ export function useDetailForm({ onSave, dirty = false, saveLabel, saveTestId }: 
       noValidate: true,
       onSubmit: (evento) => {
         evento.preventDefault();
+        if (saveDisabled) return;
         if (painel) painel.salvar();
         else void salvarAtual.current();
       },

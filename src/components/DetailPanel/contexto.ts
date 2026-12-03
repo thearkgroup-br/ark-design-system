@@ -7,6 +7,7 @@ export interface FormRegistrado {
   dirty: boolean;
   saveLabel?: string;
   saveTestId?: string;
+  saveDisabled?: boolean;
   /** O salvar do formulário; estável, chama sempre a versão atual. */
   onSave: () => ResultadoDoSalvar;
 }

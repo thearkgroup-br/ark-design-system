@@ -330,6 +330,7 @@ export function DetailPanel({
                     form={form ? `${id}-form` : undefined}
                     onClick={form ? undefined : salvar}
                     loading={ocupado}
+                    disabled={form?.saveDisabled}
                     loadingText="Salvando…"
                     data-testid={form?.saveTestId ?? testIdParte(testId, 'save-button')}
                   >
