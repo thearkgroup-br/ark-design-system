@@ -15,3 +15,7 @@
   .ak-detail { top: 0; width: 100%; z-index: 40; border-left: none; box-shadow: none; }
   .ak-detail-foot .ak-btn { flex: 1 1 0; }
 }
+.ak-detail-toast { position: fixed; z-index: 60; right: var(--space-5); bottom: max(var(--space-5), env(safe-area-inset-bottom, 0px)); display: flex; max-width: calc(100% - 2 * var(--space-5)); }
+@media (max-width: 859px) {
+  .ak-detail-toast { right: var(--space-4); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+}

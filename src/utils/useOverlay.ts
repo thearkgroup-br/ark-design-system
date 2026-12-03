@@ -16,6 +16,9 @@ let overflowAntes = '';
 /** Sobreposições abertas, da mais antiga para a mais nova: só a do topo responde ao teclado. */
 const pilha: symbol[] = [];
 
+/** Há Dialog ou BottomSheet aberto: quem está por baixo não responde ao teclado. */
+export const haSobreposicao = () => pilha.length > 0;
+
 function travarRolagem() {
   if (travas === 0) {
     overflowAntes = document.body.style.overflow;
