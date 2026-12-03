@@ -8,3 +8,4 @@ export type { TestIdProps } from './testid';
 export { useIdDoDom } from './id';
 export { useControllable } from './useControllable';
 export { useOverlay } from './useOverlay';
+export { usePopover } from './usePopover';

@@ -2,6 +2,20 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.14.0
+
+Repaginada do painel (Zenno e Somma).
+
+### Adicionado
+- `AppShell`: menu lateral de 264 px com rolagem própria, barra de cima fixa, conteúdo que rola separado e, abaixo de 860 px, barra de baixo com 4 itens e "Mais".
+- `AppTopbar` (busca global com Ctrl K, sino, claro/escuro, menu da conta), `OrgSwitcher`, `PageHeader`, `KpiCard`, `LoadingState` (300 ms / 10 s / tentar de novo), `DataTable`, `DetailPanel` (com guarda de alteração não salva) e `MenuSheet`.
+- `SideNav` com `groups` (títulos em caixa alta, abrem e fecham, estado no localStorage), `header` (troca de empresa), `brandHref` e `spa`.
+- `TabBar` com `spa`; `Toast` com `action` ("Desfazer"); `usePopover`.
+- Teste de contraste 4,5:1 também para `somma` e `somma-escuro` (o dourado só como fundo).
+
+### Compatível
+- `SideNav` com `items` e `TabBar` seguem iguais; `spa` é opcional.
+
 ## 0.13.1
 
 ### Corrigido

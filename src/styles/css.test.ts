@@ -31,7 +31,7 @@ describe('tokens', () => {
     expect(css).toMatch(/:root,\s*\[data-theme="ark"\]/);
   });
 
-  it.each(['zenno', 'zenno-escuro'])('o tema %s tem contraste de texto de 4.5:1 nos pares de uso', (tema) => {
+  it.each(['zenno', 'zenno-escuro', 'somma', 'somma-escuro'])('o tema %s tem contraste de texto de 4.5:1 nos pares de uso', (tema) => {
     const tokens = JSON.parse(readFileSync(CAMINHO_JSON, 'utf8'));
     const cor = (nome: string): string => tokens.color.tokens.find((t: { name: string }) => t.name === nome).value[tema];
     const luz = (hex: string): number => {
@@ -50,7 +50,10 @@ describe('tokens', () => {
       ['on-brand', 'brand'], ['brand-ink', 'brand-soft'], ['brand', 'surface'], ['brand', 'bg'],
       ['success-ink', 'success-soft'], ['warning-ink', 'warning-soft'], ['danger-ink', 'danger-soft'], ['info-ink', 'info-soft'],
     ];
+    // Na Somma o dourado só é fundo (com texto escuro por cima); o texto de marca usa brand-ink.
+    const soFundo = tema.startsWith('somma');
     for (const [texto, fundo] of pares) {
+      if (soFundo && texto === 'brand') continue;
       expect(contraste(cor(texto), cor(fundo)), `${texto} sobre ${fundo}`).toBeGreaterThanOrEqual(4.5);
     }
     // Borda de campo e foco: 3:1 (WCAG 1.4.11).

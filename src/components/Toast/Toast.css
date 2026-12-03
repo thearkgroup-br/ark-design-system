@@ -3,3 +3,4 @@
 .ak-toast-success { background: var(--success-soft); color: var(--success-ink); }
 .ak-toast-danger { background: var(--danger-soft); color: var(--danger-ink); }
 .ak-toast-info { background: var(--ink); color: var(--bg); }
+.ak-toast-action { font: inherit; font-weight: 800; background: transparent; border: none; color: inherit; text-decoration: underline; cursor: pointer; min-height: 32px; padding: 0 4px; }

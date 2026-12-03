@@ -1,0 +1,29 @@
+.ak-apptop { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--space-3); min-height: 64px; padding: 10px 28px; background: var(--surface); border-bottom: 1px solid var(--line); font-family: var(--font-sans); color: var(--ink); }
+.ak-apptop-brand { display: none; flex: 0 0 auto; }
+.ak-apptop-search { position: relative; flex: 1 1 auto; max-width: 520px; min-width: 0; }
+.ak-apptop-search .ak-input { min-height: var(--size-touch); font-size: 16px; }
+.ak-apptop-actions { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; flex: 0 0 auto; }
+.ak-apptop-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; width: var(--size-touch); height: var(--size-touch); border-radius: var(--radius-full); border: none; background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; }
+.ak-apptop-icon:hover { background: var(--surface-sunken); }
+.ak-apptop-icon:focus-visible, .ak-apptop-avatar:focus-visible, .ak-apptop-item:focus-visible, .ak-apptop-result:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ak-apptop-icon svg { display: block; }
+.ak-apptop-pill { position: absolute; top: 2px; right: 0; min-width: 20px; padding: 1px 6px; border-radius: var(--radius-full); background: var(--danger); color: var(--on-danger); font-size: 11px; line-height: 16px; font-weight: 800; text-align: center; }
+.ak-apptop-user { position: relative; }
+.ak-apptop-avatar { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-touch); min-height: var(--size-touch); padding: 0; border: none; background: transparent; border-radius: var(--radius-full); cursor: pointer; }
+.ak-apptop-menu { position: absolute; z-index: 30; right: 0; top: calc(100% + 6px); min-width: 220px; padding: 6px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-pop); }
+.ak-apptop-who { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; font-size: 14px; overflow-wrap: anywhere; }
+.ak-apptop-who span { font-size: 13px; color: var(--ink-muted); }
+.ak-apptop-item { font: inherit; display: flex; align-items: center; min-height: var(--size-touch); padding: 0 12px; border: none; background: transparent; border-radius: var(--radius-sm); color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
+.ak-apptop-item:hover, .ak-apptop-result:hover { background: var(--surface-sunken); }
+.ak-apptop-results { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; max-height: 360px; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-pop); }
+.ak-apptop-result { font: inherit; display: flex; flex-direction: column; width: 100%; min-height: var(--size-touch); padding: 6px 12px; justify-content: center; border: none; background: transparent; border-radius: var(--radius-sm); color: var(--ink); font-size: 14px; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer; }
+.ak-apptop-hint { font-size: 12px; font-weight: 400; color: var(--ink-muted); }
+.ak-apptop-noresult { padding: 12px; font-size: 14px; color: var(--ink-muted); }
+@media (max-width: 859px) {
+  .ak-apptop { padding: 8px 12px; gap: var(--space-2); }
+  .ak-apptop-brand { display: block; }
+  .ak-apptop { flex-wrap: wrap; }
+  .ak-apptop-search { order: 3; flex: 1 1 100%; max-width: none; }
+  .ak-apptop .ak-theme { width: var(--size-touch); padding: 0; }
+  .ak-apptop .ak-theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

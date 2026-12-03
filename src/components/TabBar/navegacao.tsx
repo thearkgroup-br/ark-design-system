@@ -21,11 +21,13 @@ interface DestinoProps {
   className: string;
   testId?: string;
   aoEscolher: (id: string) => void;
+  /** App de página única: o clique simples vira navegação do app (sem recarregar); Ctrl/Cmd/Shift ainda abre em outra aba. */
+  semRecarregar?: boolean;
   children: ReactNode;
 }
 
 /** Item de navegação: link quando tem href; sem href, botão que só avisa a escolha (app de página única). */
-export function Destino({ item, atual, className, testId, aoEscolher, children }: DestinoProps) {
+export function Destino({ item, atual, className, testId, aoEscolher, semRecarregar, children }: DestinoProps) {
   const comum = { className, 'aria-current': atual ? ('page' as const) : undefined, 'data-testid': testId };
   if (item.href) {
     return (
@@ -35,6 +37,7 @@ export function Destino({ item, atual, className, testId, aoEscolher, children }
         onClick={(e) => {
           // Ctrl/Cmd/Shift ou botão do meio abre em outra aba: a aba atual desta página não muda.
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          if (semRecarregar) e.preventDefault();
           aoEscolher(item.id);
         }}
       >

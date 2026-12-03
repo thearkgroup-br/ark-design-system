@@ -1,0 +1,7 @@
+.ak-pagehead { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6); font-family: var(--font-sans); }
+.ak-pagehead-text { min-width: 0; flex: 1 1 280px; }
+.ak-pagehead-group { margin: 0 0 4px; font: var(--text-small); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.ak-pagehead-title { margin: 0; font: var(--text-title); letter-spacing: var(--tracking-title); color: var(--ink); overflow-wrap: break-word; }
+.ak-pagehead-sub { margin: 4px 0 0; font: var(--text-body); color: var(--ink-muted); }
+.ak-pagehead-action { flex: 0 0 auto; }
+@media (max-width: 559px) { .ak-pagehead-action, .ak-pagehead-action .ak-btn { width: 100%; } }

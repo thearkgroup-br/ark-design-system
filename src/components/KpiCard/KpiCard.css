@@ -1,0 +1,11 @@
+.ak-kpi { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: var(--space-4) var(--space-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); font-family: var(--font-sans); color: var(--ink); }
+.ak-kpi-label { margin: 0; font: var(--text-label); letter-spacing: .04em; color: var(--ink-muted); }
+.ak-kpi-value { margin: 0; font: var(--text-stat); letter-spacing: var(--tracking-stat); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ak-kpi-delta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--ink-muted); }
+.ak-kpi-delta-good { color: var(--success-ink); }
+.ak-kpi-delta-bad { color: var(--danger-ink); }
+.ak-kpi-arrow { display: inline-flex; }
+.ak-kpi-arrow svg { display: block; }
+.ak-kpi-arrow-up { transform: rotate(-45deg); }
+.ak-kpi-arrow-down { transform: rotate(45deg); }
+.ak-kpi-against { margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--ink-muted); }

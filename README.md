@@ -57,12 +57,13 @@ A pasta `referencia/` tem o design system de origem (regras, tokens, API dos com
 
 ## Componentes
 
-43 componentes, cada um com README em `src/components/<Nome>/` (API e data-testid):
+52 componentes, cada um com README em `src/components/<Nome>/` (API e data-testid):
 
 - **Base:** Button, TextField, ThemeToggle, Icon, IconButton, Logo.
 - **Formulários:** SearchField, Select, Checkbox, Switch, Segmented.
 - **Navegação:** TopBar, TabBar, SideNav, SiteHeader, Footer.
 - **Feedback:** Alert, Toast, Dialog, BottomSheet, Skeleton, SkeletonCard, EmptyState, Badge (e StatusBadge), Chip.
+- **Painel (Zenno, Somma):** AppShell, AppTopbar, OrgSwitcher, PageHeader, KpiCard, LoadingState, DataTable, DetailPanel, MenuSheet. Regras do painel: menu lateral de 264 px com rolagem própria, topo fixo, conteúdo até 1240 px, abaixo de 860 px barra de baixo + "Mais"; ver o README de cada um.
 - **Conteúdo:** Card, ListItem, Avatar, Rating, FavoriteButton, ServiceItem, ProfessionalRow, EstablishmentCard, Table, StatBar, Eyebrow, SectionHeader, NumberedList, Steps, Accordion, Comparison, PlanCard, PriceList.
 
 Helpers exportados: `useTermoDeBusca`, `normalizarBusca` e `buscaEncontra` (regras de busca), `useEstadoDeCarregamento` (300 ms e 10 s), `formatarDinheiro`, `formatarNota` e `testIdParte`.

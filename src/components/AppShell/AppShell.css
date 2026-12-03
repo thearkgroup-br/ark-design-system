@@ -1,0 +1,20 @@
+.ak-shell { --ak-topbar-h: 64px; display: flex; height: 100vh; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--ink); }
+.ak-shell-skip { position: absolute; left: 8px; top: -100px; z-index: 100; padding: 10px 14px; border-radius: var(--radius-md); background: var(--brand); color: var(--on-brand); font-weight: 800; text-decoration: none; }
+.ak-shell-skip:focus { top: 8px; outline: 3px solid var(--focus); outline-offset: 2px; }
+.ak-shell-side { flex: 0 0 var(--size-sidenav); width: var(--size-sidenav); height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-right: 1px solid var(--line); }
+.ak-shell-side .ak-sidenav { border-right: none; min-height: 100%; width: 100%; }
+.ak-shell-main { flex: 1 1 auto; min-width: 0; height: 100%; overflow-y: auto; display: flex; flex-direction: column; }
+.ak-shell-content { flex: 1 0 auto; min-width: 0; }
+.ak-shell-content:focus { outline: none; }
+.ak-shell-page { max-width: 1240px; margin: 0 auto; padding: 28px; min-width: 0; }
+.ak-shell-tabs { display: none; }
+@media (min-width: 860px) {
+  .ak-shell-painel .ak-shell-main { margin-right: 440px; }
+}
+@media (max-width: 859px) {
+  .ak-shell { flex-direction: column; --ak-topbar-h: 0px; }
+  .ak-shell-side { display: none; }
+  .ak-shell-main { flex: 1 1 auto; height: auto; min-height: 0; }
+  .ak-shell-page { padding: 16px; }
+  .ak-shell-tabs { display: block; flex: 0 0 auto; position: relative; z-index: 20; }
+}

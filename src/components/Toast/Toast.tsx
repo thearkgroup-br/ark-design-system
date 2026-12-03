@@ -13,12 +13,14 @@ export interface ToastProps extends TestIdProps {
   onClose?: () => void;
   /** Tempo até sumir, em ms. Padrão 4000; 0 não some sozinho. Para recomeçar a contagem com outra mensagem, troque a `key`. */
   duration?: number;
+  /** Ação do toast, normalmente "Desfazer" (um botão). */
+  action?: ReactNode;
 }
 
 const ICONE = { success: 'check', danger: 'alert', info: 'info' } as const;
 
 /** Mensagem curta que confirma uma ação. Lida pelo leitor de tela sem tirar o foco (role="status"). */
-export function Toast({ tone = 'success', children, onClose, duration = TOAST_DURACAO_MS, 'data-testid': testId }: ToastProps) {
+export function Toast({ tone = 'success', children, onClose, duration = TOAST_DURACAO_MS, action, 'data-testid': testId }: ToastProps) {
   const fechar = useRef(onClose);
   useEffect(() => {
     fechar.current = onClose;
@@ -34,6 +36,7 @@ export function Toast({ tone = 'success', children, onClose, duration = TOAST_DU
     <div className={`ak-toast ak-toast-${tone}`} role="status" data-testid={testId}>
       {renderIcon(ICONE[tone], 20)}
       <span>{children}</span>
+      {action}
     </div>
   );
 }
