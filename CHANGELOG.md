@@ -2,6 +2,14 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.14.1
+
+### Corrigido
+- O link "Pular para o conteúdo" do `AppShell` ganhou `data-testid` (`{base}-skip-link`).
+
+### Adicionado
+- `AppTopbar` com `actions`: espaço para a ação primária à esquerda do sino.
+
 ## 0.14.0
 
 Repaginada do painel (Zenno e Somma).

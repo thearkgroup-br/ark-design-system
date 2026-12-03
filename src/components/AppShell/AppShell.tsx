@@ -42,7 +42,7 @@ export function AppShell({ brand, groups, active, onNavigate, mobileItems, stora
 
   return (
     <div className="ak-root ak-shell" data-testid={testId}>
-      <a className="ak-shell-skip" href={`#${idConteudo}`}>
+      <a className="ak-shell-skip" href={`#${idConteudo}`} data-testid={testIdParte(testId, 'skip-link')}>
         Pular para o conteúdo
       </a>
       <div className="ak-shell-side">
