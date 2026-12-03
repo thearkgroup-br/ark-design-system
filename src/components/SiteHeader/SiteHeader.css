@@ -6,7 +6,7 @@
 /* Quebra linha em vez de estourar entre 861 px e a largura em que tudo cabe numa linha. */
 .ak-siteheader-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 20px; min-width: 0; }
 .ak-navlink { white-space: nowrap; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; min-height: var(--size-touch); display: flex; align-items: center; border-radius: 8px; }
-.ak-navlink:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; }
+.ak-navlink:hover { color: var(--brand-text); text-decoration: underline; text-underline-offset: 4px; }
 .ak-siteheader-mobile { display: none; align-items: center; gap: 8px; }
 .ak-siteheader-drawer { display: none; }
 @container (max-width: 860px) {

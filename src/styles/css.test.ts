@@ -68,6 +68,49 @@ describe('tokens', () => {
   });
 });
 
+describe('texto na cor da marca', () => {
+  const tokens = JSON.parse(readFileSync(CAMINHO_JSON, 'utf8'));
+  const lista: { name: string; value: Record<string, string> }[] = tokens.color.tokens;
+  const temas = Object.keys(lista[0].value);
+  const luz = (hex: string): number => {
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contraste = (a: string, b: string): number => {
+    const [claro, escuro] = [luz(a), luz(b)].sort((x, y) => y - x);
+    return (claro + 0.05) / (escuro + 0.05);
+  };
+  // O logotipo é isento (WCAG 1.4.3); o ícone do cartão de marca fica sobre on-brand, não sobre a página.
+  const isento = (arquivo: string, seletor: string) => arquivo.startsWith('components/Logo/') || seletor.includes('.ak-card-brand');
+  const textos = arquivosCss(SRC)
+    .filter((f) => f !== CAMINHO_CSS)
+    .flatMap((f) => {
+      const arquivo = relative(SRC, f).replace(/\\/g, '/');
+      return [...semComentarios(readFileSync(f, 'utf8')).matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(([, seletor, corpo]) => {
+        const token = /(?:^|;)\s*color:\s*var\(--(brand(?!-ink)[\w-]*)/.exec(corpo)?.[1];
+        return token && !isento(arquivo, seletor) ? [[seletor.trim(), token]] : [];
+      });
+    });
+
+  it('há texto na cor da marca para conferir', () => {
+    expect(textos.map(([seletor]) => seletor)).toContain('.ak-tab[aria-current="page"]');
+  });
+
+  it.each(textos)('%s tem contraste de 4.5:1 sobre a superfície e o fundo em todos os temas', (_seletor, token) => {
+    const valor = lista.find((t) => t.name === token)!.value;
+    const reprovados = temas.flatMap((tema) =>
+      ['surface', 'bg'].flatMap((fundo) => {
+        const razao = contraste(valor[tema], lista.find((t) => t.name === fundo)!.value[tema]);
+        return razao < 4.5 ? [`${tema} sobre ${fundo}: ${razao.toFixed(2)}`] : [];
+      }),
+    );
+    expect(reprovados).toEqual([]);
+  });
+});
+
 const COR_EM_FUNCAO = /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|hwb|oklch|oklab|lab|lch|color|color-mix)\(/gi;
 const COR_NOMEADA = /:[^;{}]*\b(white|black|red|green|blue|gray|grey|silver|orange|purple|yellow|pink|navy|teal)\b/gi;
 

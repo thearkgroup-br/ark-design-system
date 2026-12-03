@@ -7,7 +7,7 @@
 .ak-actionbar-second, .ak-actionbar-whats { color: var(--ink); font-size: 15px; font-weight: 600; min-height: var(--size-touch); display: inline-flex; align-items: center; border-radius: 8px; }
 .ak-actionbar-second { text-decoration: underline; text-underline-offset: 4px; }
 .ak-actionbar-whats { gap: var(--space-2); text-decoration: none; }
-.ak-actionbar-second:hover, .ak-actionbar-whats:hover { color: var(--brand); }
+.ak-actionbar-second:hover, .ak-actionbar-whats:hover { color: var(--brand-text); }
 .ak-actionbar-second:focus-visible, .ak-actionbar-whats:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .ak-actionbar-whats svg { display: block; flex: none; }
 .ak-actionbar-whats { box-sizing: border-box; }
