@@ -358,57 +358,61 @@ describe('DetailPanel em modo edição', () => {
 });
 
 describe('DetailPanel dentro do AppShell', () => {
-  it('abre espaço no conteúdo e conta a largura da barra de rolagem; ao fechar, solta', () => {
-    const conteudo = (aberto: boolean) => (
-      <div className="ak-shell">
-        <div className="ak-shell-main">
-          <DetailPanel open={aberto} title="x" onClose={() => {}} data-testid="p">
-            corpo
-          </DetailPanel>
-        </div>
-      </div>
-    );
-    const { rerender, container } = render(conteudo(true));
-    const shell = container.querySelector<HTMLElement>('.ak-shell')!;
-    expect(shell).toHaveClass('ak-shell-painel');
-    // No jsdom não há layout: a barra mede 0.
-    expect(shell.style.getPropertyValue('--ak-scrollbar')).toBe('0px');
-    rerender(conteudo(false));
-    expect(shell).not.toHaveClass('ak-shell-painel');
-  });
-});
-
-describe('DetailPanel: barra de rolagem que aparece depois', () => {
-  it('mede de novo quando o conteúdo muda de tamanho e para de olhar ao fechar', () => {
-    let aoMudar = () => {};
-    const parar = vi.fn();
+  let aoMudar = () => {};
+  const olhados: Element[] = [];
+  const parar = vi.fn();
+  beforeEach(() => {
+    olhados.length = 0;
+    parar.mockClear();
     vi.stubGlobal(
       'ResizeObserver',
       class {
         constructor(aviso: () => void) {
           aoMudar = aviso;
         }
-        observe() {}
+        observe(alvo: Element) {
+          olhados.push(alvo);
+        }
         disconnect = parar;
       },
     );
-    const conteudo = (aberto: boolean) => (
-      <div className="ak-shell">
-        <div className="ak-shell-main">
-          <div className="ak-shell-content">
-            <DetailPanel open={aberto} title="x" onClose={() => {}} />
-          </div>
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const conteudo = (aberto: boolean, comTopo = true) => (
+    <div className="ak-shell">
+      <div className="ak-shell-main">
+        {comTopo && <header className="ak-apptop">topo</header>}
+        <div className="ak-shell-scroll">
+          <DetailPanel open={aberto} title="x" onClose={() => {}} data-testid="p">
+            corpo
+          </DetailPanel>
         </div>
       </div>
-    );
-    const { rerender, container } = render(conteudo(true));
-    const main = container.querySelector<HTMLElement>('.ak-shell-main')!;
-    Object.defineProperty(main, 'offsetWidth', { value: 615, configurable: true });
-    Object.defineProperty(main, 'clientWidth', { value: 600, configurable: true });
+    </div>
+  );
+  const alturaDoTopo = (topo: Element, altura: number) => Object.defineProperty(topo, 'offsetHeight', { value: altura, configurable: true });
+
+  it('abre espaço no conteúdo e começa embaixo da barra de cima, na altura que ela tiver; ao fechar, solta', () => {
+    const { rerender, container } = render(conteudo(false));
+    const shell = container.querySelector<HTMLElement>('.ak-shell')!;
+    const topo = container.querySelector('.ak-apptop')!;
+    alturaDoTopo(topo, 65);
+    rerender(conteudo(true));
+    expect(shell).toHaveClass('ak-shell-painel');
+    expect(shell.style.getPropertyValue('--ak-topbar-h')).toBe('65px');
+    expect(olhados).toContain(topo);
+    alturaDoTopo(topo, 112);
     act(() => aoMudar());
-    expect(container.querySelector<HTMLElement>('.ak-shell')!.style.getPropertyValue('--ak-scrollbar')).toBe('15px');
+    expect(shell.style.getPropertyValue('--ak-topbar-h')).toBe('112px');
     rerender(conteudo(false));
+    expect(shell).not.toHaveClass('ak-shell-painel');
+    expect(shell.style.getPropertyValue('--ak-topbar-h')).toBe('');
     expect(parar).toHaveBeenCalled();
-    vi.unstubAllGlobals();
+  });
+
+  it('sem barra de cima, fica a altura padrão do CSS', () => {
+    const { container } = render(conteudo(true, false));
+    expect(container.querySelector<HTMLElement>('.ak-shell')!.style.getPropertyValue('--ak-topbar-h')).toBe('');
   });
 });
