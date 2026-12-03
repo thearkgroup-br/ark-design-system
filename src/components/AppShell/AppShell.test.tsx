@@ -240,3 +240,12 @@ describe('cobertura de ramos', () => {
     expect(screen.queryByTestId('o-b-option')).toBeNull();
   });
 });
+
+describe('AppTopbar (CSS)', () => {
+  it('não encolhe quando a tela é comprida: no celular a busca fica na segunda linha, dentro da barra', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const css = readFileSync(resolve(__dirname, '../AppTopbar/AppTopbar.css'), 'utf8');
+    expect(css).toMatch(/\.ak-apptop \{[^}]*flex-shrink: 0;/);
+  });
+});

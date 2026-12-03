@@ -3,6 +3,7 @@
 Barra fixa de abas no rodapé do app, no celular.
 
 - 3 a 5 abas, rótulos de 1 palavra.
+- O rótulo nunca quebra: a aba se ajusta a ele e, quando a barra não dá conta, termina em reticências.
 - Aba atual com `aria-current="page"`, cor e peso (não só cor).
 - Some no meio de fluxos (agendar, cadastrar). No computador, vira SideNav.
 

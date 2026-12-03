@@ -2,6 +2,12 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.15.4
+
+### Corrigido
+- `TabBar`: o rótulo fica numa linha só e, quando não cabe, termina em reticências (antes, quebrava no meio da palavra). Para um rótulo longo caber, a largura de cada aba passa a partir do rótulo (antes, todas iguais), nenhuma fica menor que a área de toque (44 px) e o respiro lateral diminuiu.
+- `AppTopbar` não encolhe mais em tela comprida no celular: a busca fica dentro da barra, na segunda linha.
+
 ## 0.15.3
 
 ### Corrigido
