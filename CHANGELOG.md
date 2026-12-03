@@ -5,6 +5,8 @@ Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#v
 ## 0.15.0
 
 ### Adicionado
+- `useDetailDirty(dirty)`: guarda de saída para quem salva pelos próprios botões, sem rodapé.
+- Com Dialog ou BottomSheet aberto sobre o painel, o Esc fecha só o de cima.
 - `DetailPanel` com modo edição: formulário em `children` ligado pelo hook `useDetailForm`, rodapé fixo, spinner sem duplo envio, erro do servidor em `Alert` no painel, e sucesso que fecha (ou volta para leitura, `afterSave`) com toast.
 - Modo cadastrar (`mode="create"` e `thing`): título "Cadastrar <coisa>". Modo leitura com botão "Editar".
 - Guarda de alteração não salva também para trocar de linha e sair da tela (`leaveRequest`, `onDirtyChange`) e para recarregar a aba.

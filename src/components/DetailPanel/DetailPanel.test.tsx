@@ -2,7 +2,9 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { DetailPanel } from './DetailPanel';
+import { useDetailDirty } from './useDetailDirty';
 import { useDetailForm } from './useDetailForm';
+import { Dialog } from '../Dialog';
 
 function Exemplo({ onClose = () => {}, onSave = () => {} }: { onClose?: () => void; onSave?: () => void }) {
   const [sujo, setSujo] = useState(false);
@@ -294,5 +296,63 @@ describe('DetailPanel em modo edição', () => {
     render(<Formulario salvar={salvar} />);
     await userEvent.type(screen.getByLabelText('Nome'), 'a{Enter}');
     expect(salvar).toHaveBeenCalledTimes(1);
+  });
+
+  it('useDetailDirty guarda a saída sem criar rodapé, e solta quando a aba sai', async () => {
+    const onClose = vi.fn();
+    const onDirtyChange = vi.fn();
+    function Contagem() {
+      const [texto, setTexto] = useState('');
+      useDetailDirty(texto !== '');
+      return <input aria-label="Contagem" value={texto} onChange={(e) => setTexto(e.target.value)} />;
+    }
+    const tela = (aba: boolean) => (
+      <DetailPanel open data-testid="p" title="x" onClose={onClose} onDirtyChange={onDirtyChange}>
+        {aba ? <Contagem /> : null}
+      </DetailPanel>
+    );
+    const { rerender } = render(tela(true));
+    await userEvent.type(screen.getByLabelText('Contagem'), '2');
+    expect(screen.queryByTestId('p-save-button')).toBeNull();
+    expect(onDirtyChange).toHaveBeenLastCalledWith(true);
+    await userEvent.keyboard('{Escape}');
+    expect(screen.getByTestId('p-discard-dialog')).toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByTestId('p-keep-editing-button'));
+    rerender(tela(false));
+    expect(onDirtyChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it('useDetailDirty fora de um painel não faz nada', () => {
+    function Solto() {
+      useDetailDirty(true);
+      return <p>solto</p>;
+    }
+    render(<Solto />);
+    expect(screen.getByText('solto')).toBeInTheDocument();
+  });
+
+  it('com um Dialog aberto dentro, o Esc fecha só o Dialog', async () => {
+    const onClose = vi.fn();
+    function ComDialogo() {
+      const [aberto, setAberto] = useState(false);
+      return (
+        <DetailPanel open data-testid="p" title="x" onClose={onClose}>
+          <button onClick={() => setAberto(true)}>abrir</button>
+          {aberto && (
+            <Dialog id="receber" open title="Receber" onClose={() => setAberto(false)} data-testid="d">
+              corpo
+            </Dialog>
+          )}
+        </DetailPanel>
+      );
+    }
+    render(<ComDialogo />);
+    await userEvent.click(screen.getByText('abrir'));
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByText('corpo')).toBeNull();
+    expect(onClose).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

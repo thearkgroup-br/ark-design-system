@@ -2,6 +2,10 @@
 
 Painel de detalhe à direita (440 px, rolagem própria; tela cheia abaixo de 860 px). A lista continua visível. Cabeçalho com código, nome, badge e Fechar; abas; conteúdo em `children`; rodapé fixo.
 
+## Alteração sem rodapé
+
+`useDetailDirty(dirty)` é para o conteúdo que salva pelos próprios botões (uma contagem, preços digitados): o painel guarda a saída sem criar rodapé.
+
 ## Modos
 
 | `mode`           | O que mostra                                                                                      |

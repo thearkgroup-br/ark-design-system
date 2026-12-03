@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { haSobreposicao } from '../../utils/useOverlay';
 import { testIdParte, type TestIdProps } from '../../utils';
 import { Alert } from '../Alert/Alert';
 import { Button } from '../Button/Button';
@@ -121,8 +122,9 @@ export function DetailPanel({
   const [enviando, setEnviando] = useState(false);
   const [falha, setFalha] = useState<string | null>(null);
   const [aviso, setAviso] = useState<{ texto: string; vez: number } | null>(null);
+  const [avulsos, setAvulsos] = useState<string[]>([]);
   const criando = mode === 'create';
-  const sujo = Boolean(dirty || form?.dirty);
+  const sujo = Boolean(dirty || form?.dirty || avulsos.length > 0);
   const ocupado = Boolean(saving) || enviando;
   const erro = error ?? falha;
   const salvarDoFormulario = useRef<(() => ResultadoDoSalvar) | null>(null);
@@ -196,9 +198,12 @@ export function DetailPanel({
     salvarDoFormulario.current = novo?.onSave ?? null;
     setForm(novo);
   }, []);
+  const marcarSujo = useCallback((chave: string, marcado: boolean) => {
+    setAvulsos((antes) => (marcado ? [...antes.filter((c) => c !== chave), chave] : antes.filter((c) => c !== chave)));
+  }, []);
   const contexto = useMemo<PainelDoFormulario>(
-    () => ({ formId: `${id}-form`, saving: ocupado, registrar, salvar }),
-    [id, ocupado, registrar, salvar],
+    () => ({ formId: `${id}-form`, saving: ocupado, registrar, salvar, marcarSujo }),
+    [id, ocupado, registrar, salvar, marcarSujo],
   );
 
   const pedirFechar = () => (sujo ? setConfirmando(true) : onClose());
@@ -249,7 +254,8 @@ export function DetailPanel({
   useEffect(() => {
     if (!open || perguntando) return;
     const aoTecla = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !e.defaultPrevented) pedir.current();
+      // Com um Dialog ou BottomSheet por cima, o Esc é dele.
+      if (e.key === 'Escape' && !e.defaultPrevented && !haSobreposicao()) pedir.current();
     };
     document.addEventListener('keydown', aoTecla);
     return () => document.removeEventListener('keydown', aoTecla);

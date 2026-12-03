@@ -17,6 +17,8 @@ export interface PainelDoFormulario {
   saving: boolean;
   registrar: (form: FormRegistrado | null) => void;
   salvar: () => void;
+  /** Alteração não salva fora do formulário registrado (useDetailDirty). */
+  marcarSujo: (chave: string, sujo: boolean) => void;
 }
 
 export const ContextoDoPainel = createContext<PainelDoFormulario | null>(null);
