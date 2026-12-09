@@ -16,7 +16,7 @@ export interface TextFieldProps extends FieldBaseProps, AtributosNativos {
   showCount?: boolean;
   /** Vira textarea. */
   multiline?: boolean;
-  type?: 'text' | 'email' | 'tel' | 'password' | 'number';
+  type?: 'text' | 'email' | 'tel' | 'password' | 'number' | 'date';
   inputMode?: 'text' | 'numeric' | 'tel' | 'email' | 'decimal';
 }
 

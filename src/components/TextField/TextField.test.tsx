@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { TextField } from './TextField';
@@ -119,5 +119,15 @@ describe('TextField', () => {
     render(<TextField id="nome" label="Seu nome" />);
     await userEvent.tab();
     expect(screen.getByLabelText('Seu nome')).toHaveFocus();
+  });
+
+  it('aceita type="date" e entrega o dia no onChange', () => {
+    const onChange = vi.fn();
+    render(<TextField id="de" label="De" type="date" onChange={(e) => onChange(e.target.value)} />);
+    const campo = screen.getByLabelText('De');
+    expect(campo).toHaveAttribute('type', 'date');
+    fireEvent.change(campo, { target: { value: '2026-12-09' } });
+    expect(onChange).toHaveBeenCalledWith('2026-12-09');
+    expect(campo).toHaveValue('2026-12-09');
   });
 });

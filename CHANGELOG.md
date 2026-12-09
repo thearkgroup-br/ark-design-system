@@ -2,6 +2,11 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.15.7
+
+### Adicionado
+- `TextField` aceita `type="date"` na tipagem (o valor é `AAAA-MM-DD`).
+
 ## 0.15.6
 
 ### Corrigido

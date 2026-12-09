@@ -27,7 +27,8 @@ Campo de texto com rótulo sempre visível, dica ou erro abaixo e contador opcio
 | `onBlur` | | para validar ao sair do campo |
 | `maxLength`, `showCount` | | contador "n/max" com `aria-live="polite"` |
 | `multiline` | `boolean` | vira `<textarea>` |
-| `type`, `inputMode`, `autoComplete`, `required`, `disabled`, `placeholder`, `name` | | repassados ao campo |
+| `type` | `'text' \| 'email' \| 'tel' \| 'password' \| 'number' \| 'date'` | padrão `text`; `date` usa o seletor do navegador e o valor é `AAAA-MM-DD` |
+| `inputMode`, `autoComplete`, `required`, `disabled`, `placeholder`, `name` | | repassados ao campo |
 | `data-testid` | `string` | ver abaixo |
 
 ## data-testid
