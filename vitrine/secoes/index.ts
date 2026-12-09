@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import { Cores, Icones, Logos, Tipografia } from './Fundamentos';
-import { AlternarTema, Botoes, CamposDeTexto } from './Lote1';
+import { AlternarTema, Botoes, CampoDeArquivo, CamposDeTexto } from './Lote1';
 import { Busca, Escolhas, Interruptores, Segmentos, Selecao } from './Lote2';
 import { Avisos, Carregando, Selos, Sobreposicoes } from './Lote4';
 import { Agendamento, CardsELista, Notas, Site as PecasDoSite, Tabela } from './Lote5';
@@ -14,6 +14,7 @@ export const SECOES: { id: string; titulo: string; Componente: ComponentType }[]
   { id: 'logos', titulo: 'Logos', Componente: Logos },
   { id: 'button', titulo: 'Button', Componente: Botoes },
   { id: 'textfield', titulo: 'TextField', Componente: CamposDeTexto },
+  { id: 'filefield', titulo: 'FileField', Componente: CampoDeArquivo },
   { id: 'themetoggle', titulo: 'ThemeToggle', Componente: AlternarTema },
   { id: 'searchfield', titulo: 'SearchField', Componente: Busca },
   { id: 'select', titulo: 'Select', Componente: Selecao },

@@ -2,6 +2,11 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.16.0
+
+### Adicionado
+- `FileField`: escolha de arquivo com rótulo, nome do arquivo escolhido, dica ou erro e estado desabilitado. O input nativo segue sendo o controle (teclado e leitor de tela).
+
 ## 0.15.7
 
 ### Adicionado

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, TextField, ThemeToggle } from '../../src';
+import { Button, FileField, TextField, ThemeToggle } from '../../src';
 import { Exemplo, Secao } from '../Secao';
 
 export function Botoes() {
@@ -75,6 +75,18 @@ export function CamposDeTexto() {
       <Exemplo titulo="Contador, várias linhas e desativado">
         <TextField id="vt-msg" label="Mensagem" optional multiline maxLength={500} showCount data-testid="ark-showcase-textfield-message-input" />
         <TextField id="vt-off" label="Código de acesso" disabled defaultValue="123456" />
+      </Exemplo>
+    </Secao>
+  );
+}
+
+export function CampoDeArquivo() {
+  return (
+    <Secao id="filefield" titulo="FileField">
+      <Exemplo titulo="Básico, com erro e desabilitado">
+        <FileField id="va-csv" label="Arquivo CSV" accept=".csv" hint="UTF-8, até 5 MB." data-testid="ark-showcase-filefield-csv-input" />
+        <FileField id="va-erro" label="Anexo" error="O arquivo passa de 5 MB. Escolha um menor." />
+        <FileField id="va-off" label="Logo" disabled />
       </Exemplo>
     </Secao>
   );
