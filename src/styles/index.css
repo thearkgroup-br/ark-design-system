@@ -3,6 +3,7 @@
 @import './base.css';
 @import '../components/Field/Field.css';
 @import '../components/PasswordField/PasswordField.css';
+@import '../components/FileField/FileField.css';
 @import '../components/Button/Button.css';
 @import '../components/ThemeToggle/ThemeToggle.css';
 @import '../components/IconButton/IconButton.css';
