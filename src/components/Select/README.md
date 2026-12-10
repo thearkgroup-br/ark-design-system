@@ -14,7 +14,7 @@ Lista de opções nativa (no celular abre a roda do sistema).
 | Prop | Tipo | Observação |
 | --- | --- | --- |
 | `id`, `label` | `string` | obrigatórios |
-| `options` | `(string \| { value, label })[]` | |
+| `options` | `(string \| { value, label, group? })[]` | `group` agrupa num `<optgroup>` com esse título |
 | `placeholder` | `string` | vira a primeira opção, desativada |
 | `hint`, `error`, `optional` | | como no TextField |
 | `value`, `defaultValue`, `onChange` | | `onChange` recebe o evento |
