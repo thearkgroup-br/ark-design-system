@@ -40,7 +40,7 @@ export declare function TextField(props: TextFieldProps): React.ReactElement;
 export interface SearchFieldProps { id?: string; label?: string; hideLabel?: boolean; placeholder?: string; value?: string; defaultValue?: string; onChange?: (value: string) => void }
 export declare function SearchField(props: SearchFieldProps): React.ReactElement;
 
-export interface SelectProps { id: string; label: string; options: (string | { value: string; label: string })[]; placeholder?: string; hint?: string; error?: string; optional?: boolean; disabled?: boolean; required?: boolean; value?: string; defaultValue?: string; onChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void }
+export interface SelectProps { id: string; label: string; options: (string | { value: string; label: string; group?: string })[]; placeholder?: string; hint?: string; error?: string; optional?: boolean; disabled?: boolean; required?: boolean; value?: string; defaultValue?: string; onChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void }
 export declare function Select(props: SelectProps): React.ReactElement;
 
 export interface CheckboxProps { id: string; label: React.ReactNode; description?: string; checked?: boolean; defaultChecked?: boolean; disabled?: boolean; onChange?: (checked: boolean) => void }

@@ -76,4 +76,24 @@ describe('Select', () => {
     render(<Select id="assunto" label="Assunto" options={ASSUNTOS} />);
     expect(document.querySelector('.ak-select-ico svg')).toHaveAttribute('aria-hidden', 'true');
   });
+
+  it('agrupa as opções com o mesmo grupo em um optgroup, na ordem em que o grupo aparece', () => {
+    render(
+      <Select
+        id="categoria"
+        label="Categoria"
+        options={[
+          { value: '', label: 'Todas' },
+          { value: 'e1', label: 'Outros', group: 'Entradas' },
+          { value: 's1', label: 'Outros', group: 'Saídas' },
+          { value: 'e2', label: 'Vendas', group: 'Entradas' },
+        ]}
+      />,
+    );
+    const entradas = screen.getByRole('group', { name: 'Entradas' });
+    expect([...entradas.querySelectorAll('option')].map((o) => o.value)).toEqual(['e1', 'e2']);
+    expect(screen.getByRole('group', { name: 'Saídas' }).querySelectorAll('option')).toHaveLength(1);
+    expect(screen.getByRole('option', { name: 'Todas' }).parentElement?.tagName).toBe('SELECT');
+    expect(screen.getByLabelText('Categoria')).toHaveValue('');
+  });
 });

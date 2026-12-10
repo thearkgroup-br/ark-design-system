@@ -2,6 +2,11 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.17.0
+
+### Adicionado
+- `Select`: `group` na opção agrupa a lista em `<optgroup>`.
+
 ## 0.16.0
 
 ### Adicionado

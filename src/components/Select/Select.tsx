@@ -3,7 +3,8 @@ import { renderIcon } from '../../icons/icons';
 import { useControllable } from '../../utils';
 import { FieldShell, fieldAria, type FieldBaseProps } from '../Field/FieldShell';
 
-export type SelectOption = string | { value: string; label: string };
+/** `group` agrupa as opções num `<optgroup>` com esse título (nativo: o leitor de tela anuncia o grupo). */
+export type SelectOption = string | { value: string; label: string; group?: string };
 
 export interface SelectProps extends FieldBaseProps {
   options: SelectOption[];
@@ -19,6 +20,30 @@ export interface SelectProps extends FieldBaseProps {
 }
 
 const valorDaOpcao = (o: SelectOption | undefined) => (o === undefined ? '' : typeof o === 'string' ? o : o.value);
+
+const grupoDaOpcao = (o: SelectOption) => (typeof o === 'string' ? undefined : o.group);
+
+const opcao = (o: SelectOption) => (
+  <option key={valorDaOpcao(o)} value={valorDaOpcao(o)}>
+    {typeof o === 'string' ? o : o.label}
+  </option>
+);
+
+/** Sem grupo, a opção fica solta; o grupo entra onde aparece a primeira opção dele. */
+function opcoesAgrupadas(options: SelectOption[]) {
+  const feitos = new Set<string>();
+  return options.map((o) => {
+    const grupo = grupoDaOpcao(o);
+    if (!grupo) return opcao(o);
+    if (feitos.has(grupo)) return null;
+    feitos.add(grupo);
+    return (
+      <optgroup key={`grupo:${grupo}`} label={grupo}>
+        {options.filter((item) => grupoDaOpcao(item) === grupo).map(opcao)}
+      </optgroup>
+    );
+  });
+}
 
 /** Lista de opções nativa (no celular abre a roda do sistema). O data-testid vai no select. */
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(props, ref) {
@@ -49,14 +74,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
               {placeholder}
             </option>
           )}
-          {options.map((o) => {
-            const v = valorDaOpcao(o);
-            return (
-              <option key={v} value={v}>
-                {typeof o === 'string' ? o : o.label}
-              </option>
-            );
-          })}
+          {opcoesAgrupadas(options)}
         </select>
         <span className="ak-select-ico">{renderIcon('chevronDown', 18)}</span>
       </div>
