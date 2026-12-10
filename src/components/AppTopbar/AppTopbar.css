@@ -15,6 +15,7 @@
 .ak-apptop-who span { font-size: 13px; color: var(--ink-muted); }
 .ak-apptop-item { font: inherit; display: flex; align-items: center; min-height: var(--size-touch); padding: 0 12px; border: none; background: transparent; border-radius: var(--radius-sm); color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
 .ak-apptop-item:hover, .ak-apptop-result:hover { background: var(--surface-sunken); }
+.ak-apptop-result-active { background: var(--surface-sunken); box-shadow: inset 3px 0 0 var(--focus); }
 .ak-apptop-item:disabled { color: var(--ink-muted); background: transparent; cursor: default; }
 .ak-apptop-results { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; max-height: 360px; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-pop); }
 .ak-apptop-result { font: inherit; display: flex; flex-direction: column; width: 100%; min-height: var(--size-touch); padding: 6px 12px; justify-content: center; border: none; background: transparent; border-radius: var(--radius-sm); color: var(--ink); font-size: 14px; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer; }

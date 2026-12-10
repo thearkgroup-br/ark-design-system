@@ -2,6 +2,11 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.18.0
+
+### Alterado
+- `AppTopbar`: a busca anda com ↑ ↓, abre com Enter, fecha com Esc sem apagar o texto e ao abrir um resultado; o item ativo fica destacado; no celular o campo não mostra "(Ctrl K)".
+
 ## 0.17.0
 
 ### Adicionado

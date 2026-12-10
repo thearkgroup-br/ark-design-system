@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { renderIcon } from '../../icons/icons';
 import { normalizarBusca, testIdParte, useIdDoDom, usePopover, useTermoDeBusca, type TestIdProps } from '../../utils';
 import { Avatar } from '../Avatar/Avatar';
@@ -43,6 +43,21 @@ export interface AppTopbarProps extends TestIdProps {
   actions?: ReactNode;
 }
 
+/** Mesmo corte do AppTopbar.css: abaixo dele não há teclado para o atalho. */
+const CELULAR = '(max-width: 859px)';
+
+function useCelular(): boolean {
+  const consulta = () => (typeof window.matchMedia === 'function' ? window.matchMedia(CELULAR) : undefined);
+  const [celular, setCelular] = useState(() => consulta()?.matches ?? false);
+  useEffect(() => {
+    const midia = consulta();
+    const mudou = () => setCelular(midia?.matches ?? false);
+    midia?.addEventListener('change', mudou);
+    return () => midia?.removeEventListener('change', mudou);
+  }, []);
+  return celular;
+}
+
 /** Barra de cima do painel, fixa (sticky) na área da direita. O data-testid vai no header; as partes ganham `{base}-search`, `-alerts-link`, `-theme-button` e `-user-button`. */
 export function AppTopbar({
   brand,
@@ -64,6 +79,9 @@ export function AppTopbar({
   const campo = useRef<HTMLInputElement>(null);
   const aviso = useRef(onSearch);
   const [fechouBusca, setFechouBusca] = useState(false);
+  const [indice, setIndice] = useState(0);
+  const lista = useRef<HTMLUListElement>(null);
+  const celular = useCelular();
   const { aberto: menuAberto, alternar: alternarMenu, fechar: fecharMenu, raiz: raizDoMenu } = usePopover();
   const menuId = useIdDoDom('ak-usermenu');
 
@@ -74,9 +92,10 @@ export function AppTopbar({
     aviso.current?.(termo);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- termo novo reabre a lista de resultados
     setFechouBusca(false);
+    setIndice(0);
   }, [termo]);
   useEffect(() => {
-    const aoTecla = (e: KeyboardEvent) => {
+    const aoTecla = (e: globalThis.KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         campo.current?.focus();
@@ -88,6 +107,36 @@ export function AppTopbar({
   }, []);
 
   const mostrarLista = results !== undefined && termo !== '' && !fechouBusca;
+  // A lista pode encolher com o mesmo termo (dados novos): o ativo não passa do fim.
+  const ativo = Math.min(indice, Math.max((results?.length ?? 0) - 1, 0));
+  const itemDaLista = (i: number) => lista.current?.querySelectorAll<HTMLElement>('.ak-apptop-result')[i];
+  const andar = (passo: number) => {
+    const total = results?.length ?? 0;
+    if (!total) return;
+    const proximo = (ativo + passo + total) % total;
+    setIndice(proximo);
+    itemDaLista(proximo)?.scrollIntoView?.({ block: 'nearest' });
+  };
+  const teclaNaBusca = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape') {
+      if (mostrarLista) e.preventDefault(); // o type="search" apagaria o texto
+      setFechouBusca(true);
+      return;
+    }
+    if (!(e.target instanceof HTMLInputElement) || results === undefined || termo === '') return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (fechouBusca) setFechouBusca(false);
+      else andar(e.key === 'ArrowDown' ? 1 : -1);
+    } else if (e.key === 'Enter' && mostrarLista) {
+      e.preventDefault();
+      itemDaLista(ativo)?.click();
+    }
+  };
+  const escolher = (r: SearchResult) => () => {
+    setFechouBusca(true);
+    r.onSelect?.();
+  };
   const alertasTexto = alerts > 0 ? `Alertas, ${alerts} ${alerts === 1 ? 'novo' : 'novos'}` : 'Alertas';
   const sino = (
     <>
@@ -105,35 +154,36 @@ export function AppTopbar({
       {brand && <div className="ak-apptop-brand">{brand}</div>}
       <div
         className="ak-apptop-search"
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') setFechouBusca(true);
+        onKeyDown={teclaNaBusca}
+        onFocus={(e) => {
+          if (e.target instanceof HTMLInputElement) setFechouBusca(false);
         }}
       >
         <SearchField
           ref={campo}
           label="Buscar no sistema"
           hideLabel
-          placeholder={`${searchPlaceholder} (Ctrl K)`}
+          placeholder={celular ? searchPlaceholder : `${searchPlaceholder} (Ctrl K)`}
           value={texto}
           onChange={setTexto}
           data-testid={testIdParte(testId, 'search-input')}
         />
         {mostrarLista && (
-          <ul className="ak-apptop-results" aria-label="Resultados da busca" data-testid={testIdParte(testId, 'results-list')}>
+          <ul ref={lista} className="ak-apptop-results" aria-label="Resultados da busca" data-testid={testIdParte(testId, 'results-list')}>
             {results.length === 0 && (
               <li className="ak-apptop-noresult" data-testid={testIdParte(testId, 'results-empty')}>
                 Nenhum resultado para “{normalizarBusca(texto)}”. Tente outra palavra.
               </li>
             )}
-            {results.map((r) => (
+            {results.map((r, i) => (
               <li key={r.id}>
                 {r.href ? (
-                  <a className="ak-apptop-result" href={r.href} onClick={r.onSelect} data-testid={testIdParte(testId, `${r.id}-result-link`)}>
+                  <a className={i === ativo ? 'ak-apptop-result ak-apptop-result-active' : 'ak-apptop-result'} aria-current={i === ativo || undefined} href={r.href} onClick={escolher(r)} data-testid={testIdParte(testId, `${r.id}-result-link`)}>
                     <span>{r.label}</span>
                     {r.hint && <span className="ak-apptop-hint">{r.hint}</span>}
                   </a>
                 ) : (
-                  <button type="button" className="ak-apptop-result" onClick={r.onSelect} data-testid={testIdParte(testId, `${r.id}-result-button`)}>
+                  <button type="button" className={i === ativo ? 'ak-apptop-result ak-apptop-result-active' : 'ak-apptop-result'} aria-current={i === ativo || undefined} onClick={escolher(r)} data-testid={testIdParte(testId, `${r.id}-result-button`)}>
                     <span>{r.label}</span>
                     {r.hint && <span className="ak-apptop-hint">{r.hint}</span>}
                   </button>
