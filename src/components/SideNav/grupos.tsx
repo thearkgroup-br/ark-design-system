@@ -45,18 +45,29 @@ interface GruposProps {
   spa?: boolean;
 }
 
-/** Os grupos abrem e fecham; o que ficou fechado é guardado no localStorage (com try/catch). */
+/**
+ * Os grupos abrem e fecham; o que ficou fechado é guardado no localStorage (com try/catch).
+ * O grupo do item atual aparece aberto mesmo que esteja guardado como fechado, sem mudar o que foi guardado.
+ */
 export function GruposDeNavegacao({ groups, atual, testId, storageKey, aoEscolher, idBase, spa }: GruposProps) {
   const [fechados, setFechados] = useState<string[]>(() => lerFechados(storageKey));
-  const alternar = (id: string) => {
-    const proximo = fechados.includes(id) ? fechados.filter((x) => x !== id) : [...fechados, id];
+  // Item em que a pessoa fechou o grupo atual à mão: vale só enquanto ele for o atual.
+  const [recolhidoEm, setRecolhidoEm] = useState<string>();
+  if (recolhidoEm !== undefined && recolhidoEm !== atual) setRecolhidoEm(undefined);
+  const temAtual = (g: NavGroup) => g.items.some((t) => t.id === atual);
+  const estaAberto = (g: NavGroup) => (temAtual(g) ? recolhidoEm !== atual : !fechados.includes(g.id));
+  const alternar = (g: NavGroup) => {
+    const fechar = estaAberto(g);
+    const outros = fechados.filter((x) => x !== g.id);
+    const proximo = fechar ? [...outros, g.id] : outros;
+    if (temAtual(g)) setRecolhidoEm(fechar ? atual : undefined);
     setFechados(proximo);
     guardarFechados(storageKey, proximo);
   };
   return (
     <>
       {groups.map((g) => {
-        const aberto = !fechados.includes(g.id);
+        const aberto = estaAberto(g);
         const listaId = `${idBase}-${g.id}-lista`;
         return (
           <div className="ak-sidenav-group" key={g.id}>
@@ -65,7 +76,7 @@ export function GruposDeNavegacao({ groups, atual, testId, storageKey, aoEscolhe
               className="ak-sidenav-group-title"
               aria-expanded={aberto}
               aria-controls={listaId}
-              onClick={() => alternar(g.id)}
+              onClick={() => alternar(g)}
               data-testid={testIdParte(testId, `${g.id}-group-button`)}
             >
               <span>{g.label}</span>

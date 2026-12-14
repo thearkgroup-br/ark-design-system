@@ -7,6 +7,10 @@ Menu lateral do painel no computador (Íris, sistemas do Mastro).
 - `count` só para pendências reais (agendamentos do dia, chamados abertos).
 - Abaixo de 1024 px, troque por TabBar.
 
+## Grupos
+
+Com `groups`, cada grupo abre e fecha e o que foi fechado fica guardado em `storageKey`. O grupo do item atual aparece aberto mesmo que esteja guardado como fechado; ao sair dele, volta ao que a pessoa deixou. Ela ainda pode fechá-lo à mão.
+
 ## API
 
 | Prop | Tipo | Padrão |
