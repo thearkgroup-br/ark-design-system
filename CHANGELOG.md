@@ -2,6 +2,11 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.18.1
+
+### Corrigido
+- `SideNav` e `MenuSheet` com grupos: o grupo do item atual abre sozinho, mesmo que tenha sido fechado antes. A preferência guardada não muda: ao sair do grupo, ele volta a ficar como a pessoa deixou. Fechar o grupo atual à mão continua valendo até a próxima navegação.
+
 ## 0.18.0
 
 ### Alterado
