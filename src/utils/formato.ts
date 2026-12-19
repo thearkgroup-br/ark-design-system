@@ -19,7 +19,7 @@ export function formatarNota(valor: number): string {
 
 /** Iniciais das palavras que têm letra: número e pontuação não contam. */
 function letrasIniciais(texto: string): string[] {
-  return texto.split(/\s+/).flatMap((palavra) => palavra.match(/\p{L}/u) ?? []);
+  return texto.replace(/\d+\s*[ºª]/g, ' ').split(/\s+/).flatMap((palavra) => palavra.match(/\p{L}/u) ?? []);
 }
 
 /**

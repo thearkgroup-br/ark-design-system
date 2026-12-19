@@ -47,4 +47,9 @@ describe('EstablishmentCard', () => {
     expect(nome).toHaveClass('ak-clamp2');
     expect(nome).toHaveAttribute('title', 'Barbearia e Estúdio de Beleza do Bairro da Conceição');
   });
+
+  it('sem foto e sem letra no nome, a miniatura mostra o ícone de pessoa', () => {
+    render(<EstablishmentCard name="123" data-testid="iris-home-business" />);
+    expect(screen.getByTestId('iris-home-business-thumb').querySelector('svg')).toBeInTheDocument();
+  });
 });

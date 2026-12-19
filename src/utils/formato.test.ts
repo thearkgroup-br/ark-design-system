@@ -43,6 +43,8 @@ describe('iniciais', () => {
     expect(iniciais('- Maria, "Mari" .')).toBe('MM');
     expect(iniciais('2Irmãos & Filhos')).toBe('IF');
     expect(iniciais('(Rafa)')).toBe('R');
+    expect(iniciais('Unidade 2ª')).toBe('U');
+    expect(iniciais('1º Salão')).toBe('S');
   });
 
   it('sem letra nenhuma, não inventa inicial', () => {
