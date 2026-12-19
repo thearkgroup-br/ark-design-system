@@ -17,11 +17,19 @@ export function formatarNota(valor: number): string {
   return Number.isFinite(valor) ? NOTA.format(valor) : SEM_VALOR;
 }
 
-/** Primeira e última inicial, em maiúsculas ("Maria da Silva" → "MS", "João Pedro Souza" → "JS"). */
+/** Iniciais das palavras que têm letra: número e pontuação não contam. */
+function letrasIniciais(texto: string): string[] {
+  return texto.replace(/\d+\s*[ºª]/g, ' ').split(/\s+/).flatMap((palavra) => palavra.match(/\p{L}/u) ?? []);
+}
+
+/**
+ * Primeira e última inicial, em maiúsculas ("Maria da Silva" → "MS"). Só letras: o que está entre parênteses fica de
+ * fora ("Fulano da Silva (QA)" → "FS"), a não ser que o nome inteiro esteja neles. Sem letra nenhuma, "".
+ */
 export function iniciais(nome: string | undefined): string {
-  const partes = String(nome ?? '').trim().split(/\s+/).filter(Boolean);
-  if (partes.length === 0) return '?';
-  const primeira = partes[0][0];
-  const ultima = partes.length > 1 ? partes[partes.length - 1][0] : '';
-  return (primeira + ultima).toUpperCase();
+  const texto = String(nome ?? '').normalize('NFC');
+  const fora = letrasIniciais(texto.replace(/\([^)]*\)?/g, ' '));
+  const letras = fora.length > 0 ? fora : letrasIniciais(texto);
+  if (letras.length === 0) return '';
+  return (letras[0] + (letras.length > 1 ? letras[letras.length - 1] : '')).toUpperCase();
 }

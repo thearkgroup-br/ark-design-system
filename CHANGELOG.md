@@ -2,6 +2,11 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.18.2
+
+### Corrigido
+- `Avatar`, `EstablishmentCard` e `iniciais`: as iniciais usam só letras, ignorando o que está entre parênteses, números e pontuação ("Fulano da Silva (QA)" → "FS"). Sem letra nenhuma, `iniciais` devolve `""` (antes, "?") e os componentes mostram o ícone de pessoa.
+
 ## 0.18.1
 
 ### Corrigido

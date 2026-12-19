@@ -27,7 +27,7 @@ export function EstablishmentCard({ name, category, distance, rating, open, imag
   const conteudo = (
     <>
       <span className={cx('ak-thumb', !color && 'ak-thumb-marca')} style={fundo} data-testid={testIdParte(testId, 'thumb')}>
-        {image ? <img src={image} alt="" /> : <span aria-hidden="true">{iniciais(name)}</span>}
+        {image ? <img src={image} alt="" /> : <span aria-hidden="true">{iniciais(name) || renderIcon('user', 28)}</span>}
       </span>
       <span className="ak-li-text">
         <span className="ak-li-title ak-clamp2" title={name}>

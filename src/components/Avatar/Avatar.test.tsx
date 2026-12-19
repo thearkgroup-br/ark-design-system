@@ -27,8 +27,11 @@ describe('Avatar', () => {
     expect(screen.getByTestId('a')).toHaveStyle({ width: '56px' });
   });
 
-  it('sem nome mostra "?"', () => {
-    render(<Avatar data-testid="a" />);
-    expect(screen.getByTestId('a')).toHaveTextContent('?');
+  it('sem nome ou sem letra nenhuma, mostra o ícone de pessoa', () => {
+    const { rerender } = render(<Avatar data-testid="a" />);
+    expect(screen.getByTestId('a').querySelector('svg')).toBeInTheDocument();
+    expect(screen.getByTestId('a')).toHaveTextContent('');
+    rerender(<Avatar name="(11) 99999" data-testid="a" />);
+    expect(screen.getByTestId('a').querySelector('svg')).toBeInTheDocument();
   });
 });
