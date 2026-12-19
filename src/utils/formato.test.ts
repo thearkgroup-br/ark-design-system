@@ -34,7 +34,20 @@ describe('iniciais', () => {
     expect(iniciais('Da Silva')).toBe('DS');
     expect(iniciais('  rafa  ')).toBe('R');
     expect(iniciais('Élida Ávila')).toBe('ÉÁ');
-    expect(iniciais('')).toBe('?');
-    expect(iniciais(undefined)).toBe('?');
+  });
+
+  it('usa só letras: ignora o que está entre parênteses, números e pontuação', () => {
+    expect(iniciais('Fulano da Silva (QA)')).toBe('FS');
+    expect(iniciais('Dona do Salão (demonstração)')).toBe('DS');
+    expect(iniciais('Unidade Centro 2')).toBe('UC');
+    expect(iniciais('- Maria, "Mari" .')).toBe('MM');
+    expect(iniciais('2Irmãos & Filhos')).toBe('IF');
+    expect(iniciais('(Rafa)')).toBe('R');
+  });
+
+  it('sem letra nenhuma, não inventa inicial', () => {
+    expect(iniciais('')).toBe('');
+    expect(iniciais(undefined)).toBe('');
+    expect(iniciais('123 (45) !?')).toBe('');
   });
 });
