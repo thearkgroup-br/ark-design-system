@@ -2,6 +2,12 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.19.0
+
+### Adicionado
+- **Temas `vistta` e `vistta-escuro`** (VIS-1): `data-theme="vistta"` e `"vistta-escuro"`. Os neutros são os mesmos do tema `ark`; só muda a marca, cobre `#A4512A` no claro e `#E8956B` no escuro (contraste conferido no teste dos tokens).
+- **Tokens de status da rodada**, em todos os temas: `status-a-fazer`, `status-executando`, `status-passou`, `status-falhou`, `status-bloqueado` e `status-abortado`. São do Vistta, mas valem em qualquer tema; o status sempre vem com o texto junto, nunca só a cor.
+
 ## 0.18.2
 
 ### Corrigido

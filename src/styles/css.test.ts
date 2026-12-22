@@ -23,15 +23,15 @@ describe('tokens', () => {
     expect(semFimDeLinhaWindows(readFileSync(CAMINHO_CSS, 'utf8'))).toBe(gerarCss(tokens));
   });
 
-  it('gera um bloco para cada um dos 12 temas, com ark como padrão', () => {
+  it('gera um bloco para cada um dos 14 temas, com ark como padrão', () => {
     const css = readFileSync(CAMINHO_CSS, 'utf8');
-    for (const tema of ['ark', 'ark-escuro', 'iris', 'iris-escuro', 'pulse', 'pulse-escuro', 'zenno', 'zenno-escuro', 'somma', 'somma-escuro', 'mastro', 'mastro-escuro']) {
+    for (const tema of ['ark', 'ark-escuro', 'iris', 'iris-escuro', 'pulse', 'pulse-escuro', 'zenno', 'zenno-escuro', 'somma', 'somma-escuro', 'mastro', 'mastro-escuro', 'vistta', 'vistta-escuro']) {
       expect(css).toContain(`[data-theme="${tema}"]`);
     }
     expect(css).toMatch(/:root,\s*\[data-theme="ark"\]/);
   });
 
-  it.each(['zenno', 'zenno-escuro', 'somma', 'somma-escuro'])('o tema %s tem contraste de texto de 4.5:1 nos pares de uso', (tema) => {
+  it.each(['zenno', 'zenno-escuro', 'somma', 'somma-escuro', 'vistta', 'vistta-escuro'])('o tema %s tem contraste de texto de 4.5:1 nos pares de uso', (tema) => {
     const tokens = JSON.parse(readFileSync(CAMINHO_JSON, 'utf8'));
     const cor = (nome: string): string => tokens.color.tokens.find((t: { name: string }) => t.name === nome).value[tema];
     const luz = (hex: string): number => {
