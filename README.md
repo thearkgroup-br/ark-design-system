@@ -12,6 +12,7 @@ Os componentes são os mesmos em todo lugar. O que muda de uma marca para outra 
 | Zenno | `zenno` | `zenno-escuro` |
 | Somma | `somma` | `somma-escuro` |
 | Mastro | `mastro` | `mastro-escuro` |
+| Vistta | `vistta` | `vistta-escuro` |
 
 Nos materiais do grupo (como a LP da Ark), o Mastro aparece em preto e branco, com o tema `ark`. Na LP do próprio Mastro, usa o tema `mastro` (azul).
 
