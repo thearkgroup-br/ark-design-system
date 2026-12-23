@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { renderIcon } from '../../icons/icons';
-import { testIdParte, useControllable, useIdDoDom, type TestIdProps } from '../../utils';
+import { testIdParte, useControllable, useIdDoDom, useTexto, type TestIdProps } from '../../utils';
 import { Logo, type Marca } from '../Logo/Logo';
 import { Destino, itemAtual, type NavItem } from '../TabBar/navegacao';
 import { GRUPOS_CHAVE_PADRAO, GruposDeNavegacao, type NavGroup } from './grupos';
@@ -32,13 +32,14 @@ export interface SideNavProps extends TestIdProps {
  * O data-testid vai no nav; cada item ganha `{base}-{id}-link` e o grupo `{base}-{id}-group-button`.
  */
 export function SideNav({ items = [], groups, active, onNavigate, brand, brandName, brandHref, header, footer, label, storageKey, spa, 'data-testid': testId }: SideNavProps) {
+  const tx = useTexto();
   const idBase = useIdDoDom('ak-nav');
   const todos = groups ? groups.flatMap((g) => g.items) : items;
   const [escolhido, definir] = useControllable<string>(active, todos[0]?.id ?? '', onNavigate);
   const atual = itemAtual(todos, escolhido);
   const logo = brand && <Logo brand={brand} size={26} name={brandName} />;
   return (
-    <nav className="ak-sidenav" aria-label={label || 'Menu do painel'} data-testid={testId}>
+    <nav className="ak-sidenav" aria-label={label || tx('Menu do painel')} data-testid={testId}>
       {brand && (
         <div className="ak-sidenav-brand">
           {brandHref ? (

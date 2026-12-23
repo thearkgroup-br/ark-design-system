@@ -1,5 +1,5 @@
 import { renderIcon } from '../../icons/icons';
-import { useControllable, type TestIdProps } from '../../utils';
+import { useControllable, useTexto, type TestIdProps } from '../../utils';
 
 export interface ThemeToggleProps extends TestIdProps {
   /** Modo escuro ligado (controlado). */
@@ -11,6 +11,7 @@ export interface ThemeToggleProps extends TestIdProps {
 
 /** Alterna entre modo claro e escuro. Largura fixa para nada ao redor mudar de lugar. */
 export function ThemeToggle({ dark, defaultDark = false, onChange, 'data-testid': testId }: ThemeToggleProps) {
+  const tx = useTexto();
   const [escuro, definir] = useControllable<boolean>(dark, defaultDark, onChange);
   return (
     <button
@@ -21,7 +22,7 @@ export function ThemeToggle({ dark, defaultDark = false, onChange, 'data-testid'
       data-testid={testId}
     >
       {renderIcon(escuro ? 'sun' : 'moon', 18)}
-      <span>{escuro ? 'Modo claro' : 'Modo escuro'}</span>
+      <span>{tx(escuro ? 'Modo claro' : 'Modo escuro')}</span>
     </button>
   );
 }

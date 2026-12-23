@@ -1,6 +1,6 @@
 import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type MouseEvent, type Ref } from 'react';
 import { renderIcon, type IconName } from '../../icons/icons';
-import { cx, type TestIdProps } from '../../utils';
+import { cx, useTexto, type TestIdProps } from '../../utils';
 
 export interface ButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement>,
@@ -26,6 +26,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
   { variant = 'primary', size, block, pill, loading, loadingText, href, target, rel, download, hrefLang, iconLeft, iconRight, className, children, disabled, type, onClick, ...rest },
   ref,
 ) {
+  const tx = useTexto();
   const classes = cx(
     'ak-btn',
     `ak-btn-${variant}`,
@@ -38,7 +39,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
   const conteudo = loading ? (
     <>
       <span className="ak-spin" aria-hidden="true" />
-      <span>{loadingText || 'Carregando…'}</span>
+      <span>{loadingText || tx('Carregando…')}</span>
     </>
   ) : (
     <>

@@ -1,5 +1,5 @@
 import { forwardRef, useState, type InputHTMLAttributes } from 'react';
-import { testIdParte } from '../../utils';
+import { testIdParte, useTexto } from '../../utils';
 import { FieldShell, fieldAria, type FieldBaseProps } from '../Field/FieldShell';
 
 type AtributosNativos = Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'type' | 'value' | 'defaultValue' | 'multiple' | 'children' | 'size'>;
@@ -14,6 +14,7 @@ export const FileField = forwardRef<HTMLInputElement, FileFieldProps>(function F
   { id, label, hint, error, optional, disabled, onChange, 'data-testid': testId, ...nativos },
   ref,
 ) {
+  const tx = useTexto();
   const [nome, setNome] = useState<string | null>(null);
   const idDoNome = `${id}-name`;
 
@@ -35,10 +36,10 @@ export const FileField = forwardRef<HTMLInputElement, FileFieldProps>(function F
           {...fieldAria({ id, hint, error }, idDoNome)}
         />
         <span className="ak-file-button" aria-hidden="true">
-          Escolher arquivo
+          {tx('Escolher arquivo')}
         </span>
         <span id={idDoNome} className="ak-file-name" data-testid={testIdParte(testId, 'name')}>
-          {nome ?? 'Nenhum arquivo'}
+          {nome ?? tx('Nenhum arquivo')}
         </span>
       </span>
     </FieldShell>

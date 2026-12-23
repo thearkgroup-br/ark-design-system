@@ -1,4 +1,4 @@
-import { testIdParte, useControllable, type TestIdProps } from '../../utils';
+import { testIdParte, useControllable, useTexto, type TestIdProps } from '../../utils';
 
 export interface SegmentedOption {
   /** Chave fixa da opção (vira parte do data-testid: `{base}-{id}-button`). */
@@ -19,9 +19,10 @@ export interface SegmentedProps extends TestIdProps {
 
 /** Escolha única entre 2 e 4 opções lado a lado. O data-testid vai no grupo; cada opção ganha um id derivado. */
 export function Segmented({ options, value, defaultValue, onChange, label, 'data-testid': testId }: SegmentedProps) {
+  const tx = useTexto();
   const [atual, definir] = useControllable<string>(value, defaultValue ?? options[0]?.id ?? '', onChange);
   return (
-    <div className="ak-seg" role="group" aria-label={label || 'Opções'} data-testid={testId}>
+    <div className="ak-seg" role="group" aria-label={label || tx('Opções')} data-testid={testId}>
       {options.map((o) => (
         <button
           key={o.id}

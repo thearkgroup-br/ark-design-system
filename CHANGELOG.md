@@ -2,6 +2,11 @@
 
 Mudanças de cada versão do `ark-design-system`. Os apps instalam pela tag (`#vX.Y.Z`), criada na `main` depois do merge.
 
+## 0.20.0
+
+### Adicionado
+- **`IdiomaDosComponentes`** (VIS-20): em volta do app, com `idioma="en"`, põe em inglês o que os componentes escrevem sozinhos (busca e menu do topo, tema, "Fechar", "Escolher arquivo", "(opcional)", senha, "Carregando…"). Vale para `AppTopbar`, `Button`, `Dialog`, campos, `SearchField`, `Segmented`, `SideNav` e `ThemeToggle`. Sem ele nada muda: continua tudo em português.
+
 ## 0.19.0
 
 ### Adicionado

@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { testIdParte } from '../../utils';
+import { testIdParte, useTexto } from '../../utils';
 import { FieldShell, fieldAria } from '../Field/FieldShell';
 import { IconButton } from '../IconButton';
 import type { TextFieldProps } from '../TextField';
@@ -14,6 +14,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(fu
   { id, label, hint, error, optional, disabled, 'data-testid': testId, ...nativos },
   ref,
 ) {
+  const tx = useTexto();
   const [visivel, setVisivel] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => input.current as HTMLInputElement);
@@ -44,7 +45,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(fu
         />
         <IconButton
           icon={visivel ? 'eyeOff' : 'eye'}
-          label={visivel ? 'Ocultar senha' : 'Mostrar senha'}
+          label={tx(visivel ? 'Ocultar senha' : 'Mostrar senha')}
           variant="plain"
           disabled={disabled}
           aria-controls={id}

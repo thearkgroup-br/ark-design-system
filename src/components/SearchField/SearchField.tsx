@@ -1,6 +1,6 @@
 import { forwardRef, useImperativeHandle, useRef } from 'react';
 import { renderIcon } from '../../icons/icons';
-import { BUSCA_MAXIMO, testIdParte, useControllable, useIdDoDom, type TestIdProps } from '../../utils';
+import { BUSCA_MAXIMO, testIdParte, useControllable, useIdDoDom, useTexto, type TestIdProps } from '../../utils';
 import { IconButton } from '../IconButton/IconButton';
 
 export interface SearchFieldProps extends TestIdProps {
@@ -23,6 +23,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
   { id, label, hideLabel, placeholder, value, defaultValue, onChange, name, 'data-testid': testId },
   ref,
 ) {
+  const tx = useTexto();
   const idGerado = useIdDoDom('ak-busca');
   const campoId = id ?? idGerado;
   const [atual, definir] = useControllable<string>(value, defaultValue ?? '', onChange);
@@ -47,14 +48,14 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
           value={atual}
           placeholder={placeholder}
           maxLength={BUSCA_MAXIMO}
-          aria-label={label ? undefined : placeholder || 'Buscar'}
+          aria-label={label ? undefined : placeholder || tx('Buscar')}
           onChange={(e) => definir(e.target.value)}
           data-testid={testId}
         />
         {atual && (
           <IconButton
             icon="close"
-            label="Limpar busca"
+            label={tx('Limpar busca')}
             variant="plain"
             className="ak-search-clear"
             onClick={() => {

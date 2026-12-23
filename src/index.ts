@@ -145,4 +145,5 @@ export {
   useEstadoDeCarregamento,
   useTermoDeBusca,
 } from './utils';
-export type { EstadoDeCarregamento } from './utils';
+export type { EstadoDeCarregamento, IdiomaDoDesignSystem } from './utils';
+export { IdiomaDosComponentes } from './utils';
