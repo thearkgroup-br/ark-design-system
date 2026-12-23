@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { renderIcon } from '../../icons/icons';
-import { normalizarBusca, testIdParte, useIdDoDom, usePopover, useTermoDeBusca, type TestIdProps } from '../../utils';
+import { normalizarBusca, testIdParte, useIdDoDom, usePopover, useTermoDeBusca, useTexto, type TestIdProps } from '../../utils';
 import { Avatar } from '../Avatar/Avatar';
 import { SearchField } from '../SearchField/SearchField';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
@@ -63,7 +63,7 @@ export function AppTopbar({
   brand,
   onSearch,
   results,
-  searchPlaceholder = 'Buscar',
+  searchPlaceholder: dica,
   alerts = 0,
   alertsHref,
   onAlerts,
@@ -74,6 +74,8 @@ export function AppTopbar({
   actions,
   'data-testid': testId,
 }: AppTopbarProps) {
+  const tx = useTexto();
+  const searchPlaceholder = dica ?? tx('Buscar');
   const [texto, setTexto] = useState('');
   const termo = useTermoDeBusca(texto);
   const campo = useRef<HTMLInputElement>(null);
@@ -137,7 +139,7 @@ export function AppTopbar({
     setFechouBusca(true);
     r.onSelect?.();
   };
-  const alertasTexto = alerts > 0 ? `Alertas, ${alerts} ${alerts === 1 ? 'novo' : 'novos'}` : 'Alertas';
+  const alertasTexto = alerts > 0 ? tx(alerts === 1 ? 'Alertas, {n} novo' : 'Alertas, {n} novos', { n: alerts }) : tx('Alertas');
   const sino = (
     <>
       {renderIcon('alert', 20)}
@@ -161,7 +163,7 @@ export function AppTopbar({
       >
         <SearchField
           ref={campo}
-          label="Buscar no sistema"
+          label={tx('Buscar no sistema')}
           hideLabel
           placeholder={celular ? searchPlaceholder : `${searchPlaceholder} (Ctrl K)`}
           value={texto}
@@ -169,10 +171,10 @@ export function AppTopbar({
           data-testid={testIdParte(testId, 'search-input')}
         />
         {mostrarLista && (
-          <ul ref={lista} className="ak-apptop-results" aria-label="Resultados da busca" data-testid={testIdParte(testId, 'results-list')}>
+          <ul ref={lista} className="ak-apptop-results" aria-label={tx('Resultados da busca')} data-testid={testIdParte(testId, 'results-list')}>
             {results.length === 0 && (
               <li className="ak-apptop-noresult" data-testid={testIdParte(testId, 'results-empty')}>
-                Nenhum resultado para “{normalizarBusca(texto)}”. Tente outra palavra.
+                {tx('Nenhum resultado para “{termo}”. Tente outra palavra.', { termo: normalizarBusca(texto) })}
               </li>
             )}
             {results.map((r, i) => (
@@ -213,14 +215,14 @@ export function AppTopbar({
               aria-haspopup="menu"
               aria-expanded={menuAberto}
               aria-controls={menuAberto ? menuId : undefined}
-              aria-label={`Menu de ${user.name}`}
+              aria-label={tx('Menu de {nome}', { nome: user.name })}
               onClick={alternarMenu}
               data-testid={testIdParte(testId, 'user-button')}
             >
               <Avatar name={user.name} size={36} />
             </button>
             {menuAberto && (
-              <div className="ak-apptop-menu" id={menuId} role="menu" aria-label="Conta">
+              <div className="ak-apptop-menu" id={menuId} role="menu" aria-label={tx('Conta')}>
                 <div className="ak-apptop-who">
                   <strong>{user.name}</strong>
                   {user.email && <span>{user.email}</span>}

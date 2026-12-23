@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { testIdParte, useOverlay } from '../../utils';
+import { testIdParte, useOverlay, useTexto } from '../../utils';
 import { IconButton } from '../IconButton/IconButton';
 import { OverlayBody, type OverlayProps } from './OverlayBody';
 
@@ -12,6 +12,7 @@ export type DialogProps = OverlayProps;
  * O data-testid vai no painel (role dialog); o X ganha `{base}-close-button`.
  */
 export function Dialog(props: DialogProps) {
+  const tx = useTexto();
   const { id, text, alert, hostHeight, open = true, onClose, 'data-testid': testId } = props;
   const painel = useRef<HTMLDivElement>(null);
   const previa = hostHeight !== undefined;
@@ -33,7 +34,7 @@ export function Dialog(props: DialogProps) {
       data-testid={testId}
     >
       {onClose && (
-        <IconButton icon="close" label="Fechar" variant="plain" className="ak-dialog-close" onClick={onClose} data-testid={testIdParte(testId, 'close-button')} />
+        <IconButton icon="close" label={tx('Fechar')} variant="plain" className="ak-dialog-close" onClick={onClose} data-testid={testIdParte(testId, 'close-button')} />
       )}
       {OverlayBody(props, 'ak-dialog-actions')}
     </div>

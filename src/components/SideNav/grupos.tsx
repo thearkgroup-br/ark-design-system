@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { renderIcon } from '../../icons/icons';
-import { testIdParte } from '../../utils';
+import { testIdParte, useTexto } from '../../utils';
 import { Destino, type NavItem } from '../TabBar/navegacao';
 
 /** Grupo do menu: título em caixa alta pequena, abre e fecha. `id` é fixo e em inglês. */
@@ -50,6 +50,7 @@ interface GruposProps {
  * O grupo do item atual aparece aberto mesmo que esteja guardado como fechado, sem mudar o que foi guardado.
  */
 export function GruposDeNavegacao({ groups, atual, testId, storageKey, aoEscolher, idBase, spa }: GruposProps) {
+  const tx = useTexto();
   const [fechados, setFechados] = useState<string[]>(() => lerFechados(storageKey));
   // Item em que a pessoa fechou o grupo atual à mão: vale só enquanto ele for o atual.
   const [recolhidoEm, setRecolhidoEm] = useState<string>();
@@ -91,7 +92,7 @@ export function GruposDeNavegacao({ groups, atual, testId, storageKey, aoEscolhe
                     {t.count != null && t.count > 0 && (
                       <span className="ak-sidenav-count" data-testid={testIdParte(testId, `${t.id}-count`)}>
                         {t.count}
-                        <span className="ak-sr"> pendentes</span>
+                        <span className="ak-sr"> {tx('pendentes')}</span>
                       </span>
                     )}
                   </Destino>

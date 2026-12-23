@@ -9,3 +9,5 @@ export { useIdDoDom } from './id';
 export { useControllable } from './useControllable';
 export { useOverlay } from './useOverlay';
 export { usePopover } from './usePopover';
+export { IdiomaDosComponentes, useTexto } from './idioma';
+export type { IdiomaDoDesignSystem } from './idioma';

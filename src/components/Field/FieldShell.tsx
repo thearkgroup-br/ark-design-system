@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { renderIcon } from '../../icons/icons';
-import { testIdParte } from '../../utils';
+import { testIdParte, useTexto } from '../../utils';
 
 export interface FieldBaseProps {
   id: string;
@@ -47,12 +47,13 @@ interface FieldShellProps extends FieldBaseProps {
 
 /** Moldura comum dos campos: rótulo ligado ao controle, contador, dica ou erro. */
 export function FieldShell({ id, label, hint, error, optional, count, children, 'data-testid': testId }: FieldShellProps) {
+  const tx = useTexto();
   return (
     <div className="ak-field">
       <div className="ak-field-top">
         <label htmlFor={id} className="ak-label">
           {label}
-          {optional && <span className="ak-opt"> (opcional)</span>}
+          {optional && <span className="ak-opt"> {tx('(opcional)')}</span>}
         </label>
         {count}
       </div>
